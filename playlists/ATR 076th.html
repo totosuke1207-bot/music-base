@@ -1,0 +1,4111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATR 076th</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #F0E6D8;
+  color: #3E2E1E;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---- ヘッダー ---- */
+.site-header {
+  text-align: center;
+  padding: 32px 16px 24px;
+  border-bottom: 1px solid #CCBB9F;
+  margin-bottom: 24px;
+}
+.site-header .label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #97836A;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.site-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #5C3D24;
+  margin-bottom: 6px;
+}
+.site-header .subtitle {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- セクションタイトル ---- */
+.section-title {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #8A7356;
+  text-transform: uppercase;
+  margin: 24px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E6D8C4;
+}
+
+/* ---- プレイリストカード（横スクロール） ---- */
+.cards-scroll {
+  overflow-x: auto;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #CCBB9F #F0E6D8;
+}
+.cards-scroll::-webkit-scrollbar { height: 4px; }
+.cards-scroll::-webkit-scrollbar-track { background: #F0E6D8; }
+.cards-scroll::-webkit-scrollbar-thumb { background: #CCBB9F; border-radius: 2px; }
+
+.pl-card {
+  flex: 0 0 160px;
+  background: #E6D8C4;
+  border: 1px solid #CCBB9F;
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-decoration: none;
+  color: #3E2E1E;
+  display: block;
+  transition: background 0.15s;
+}
+.pl-card:hover { background: #CCBB9F; }
+.pl-card .card-name {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pl-card .card-count {
+  font-size: 11px;
+  color: #97836A;
+}
+.pl-card .card-source {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.source-itunes { background: rgba(122,92,62,0.12); color: #7A5C3E; }
+.source-ytmusic { background: rgba(160,82,45,0.12); color: #A0522D; }
+.source-mixed { background: rgba(138,115,86,0.12); color: #8A7356; }
+
+/* ---- プレイリスト一覧リスト ---- */
+.pl-list { list-style: none; }
+.pl-list li {
+  border-bottom: 1px solid #E6D8C4;
+}
+.pl-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  text-decoration: none;
+  color: #3E2E1E;
+  transition: background 0.1s;
+}
+.pl-list a:hover { background: #E6D8C4; border-radius: 4px; }
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-itunes  { background: #7A5C3E; }
+.dot-ytmusic { background: #A0522D; }
+.dot-mixed   { background: #8A7356; }
+.pl-list .pl-name {
+  flex: 1;
+  font-size: 14px;
+}
+.pl-list .pl-meta {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+}
+
+/* ---- 詳細ページ：戻りリンク ---- */
+.back-link {
+  display: inline-block;
+  color: #BCAB93;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 20px 0 16px;
+  padding: 6px 0;
+}
+.back-link:hover { color: #5C3D24; }
+
+/* ---- 詳細ページ：ヘッダー ---- */
+.pl-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #CCBB9F;
+}
+.pl-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #5C3D24;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+.pl-header .pl-info {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- 曲リスト ---- */
+.track-list { list-style: none; }
+.track-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+}
+.track-list li:nth-child(odd) { background: #E6D8C4; border-radius: 4px; }
+
+.artwork {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #CCBB9F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.artwork img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: none;
+}
+.artwork img.loaded { display: block; }
+.artwork .placeholder {
+  font-size: 20px;
+  color: #8A7356;
+  pointer-events: none;
+}
+.artwork .play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.artwork:hover .play-btn { opacity: 1; }
+.artwork .play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+.track-title {
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album a {
+  color: #A0522D;
+  text-decoration: none;
+  font-size: 10px;
+  margin-left: 4px;
+}
+.track-album a:hover { text-decoration: underline; }
+
+.track-duration {
+  font-size: 12px;
+  color: #97836A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- フッター ---- */
+.site-footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 11px;
+  color: #BCAB93;
+  border-top: 1px solid #E6D8C4;
+  margin-top: 32px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a class="back-link" href="../index.html">← プレイリスト一覧</a>
+
+  <div class="pl-header">
+    <h1>ATR 076th</h1>
+    <div class="pl-info">379 tracks · <span class="source-itunes" style="font-weight:700;">iTunes</span></div>
+  </div>
+
+  <ul class="track-list">
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">サテライト</div>
+      <div class="track-album">ExP</div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">恋は白黒</div>
+      <div class="track-album">ExP</div>
+    </div>
+    <div class="track-duration">3:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">僕から君へ</div>
+      <div class="track-album">ExP</div>
+    </div>
+    <div class="track-duration">3:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">KIDS</div>
+      <div class="track-album">ExP</div>
+    </div>
+    <div class="track-duration">3:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">AROUND</div>
+      <div class="track-album">ExP</div>
+    </div>
+    <div class="track-duration">3:23</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">カーニバル</div>
+      <div class="track-album">ExP</div>
+    </div>
+    <div class="track-duration">3:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">fine.</div>
+      <div class="track-album">ExP</div>
+    </div>
+    <div class="track-duration">3:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Autumn Leaves (枯葉)</div>
+      <div class="track-album">枯葉 She Was Too Good To Me</div>
+    </div>
+    <div class="track-duration">7:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">She Was Too Good To Me</div>
+      <div class="track-album">枯葉 She Was Too Good To Me</div>
+    </div>
+    <div class="track-duration">4:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Funk In Deep Freeze</div>
+      <div class="track-album">枯葉 She Was Too Good To Me</div>
+    </div>
+    <div class="track-duration">6:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Tangerine</div>
+      <div class="track-album">枯葉 She Was Too Good To Me</div>
+    </div>
+    <div class="track-duration">5:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">With A Song In My Heart (我が心に歌えば)</div>
+      <div class="track-album">枯葉 She Was Too Good To Me</div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">What'll I Do</div>
+      <div class="track-album">枯葉 She Was Too Good To Me</div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">It's You Or No One</div>
+      <div class="track-album">枯葉 She Was Too Good To Me</div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Intro</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">0:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Fack</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">3:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Way I Am</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">My Name Is</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Stan</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">6:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Lose Yourself</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">5:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Shake That</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sing For The Moment</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">5:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Without Me</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Like Toy Soldiers</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Real Slim Shady</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Mockingbird</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Guilty Conscience</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">3:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Cleanin' Out My Closet</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Just Lose It</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">When I'm Gone</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">4:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Stan [Live]</div>
+      <div class="track-album">Curtain Call: The Hits</div>
+    </div>
+    <div class="track-duration">6:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Watch Me Do</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">2:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Me Too</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">No</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Better</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">2:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hopeless Romantic</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">I Love Me</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">2:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Kindly Calm Me Down</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Woman Up</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Just A Friend To You</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">2:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">I Won't Let You Down</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Dance Like Yo Daddy</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Champagne Problems</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Mom</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Friends</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Thank You</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Goosebumps</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Throwback Love</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">No (Karaoke Version)</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Good To Be Alive</div>
+      <div class="track-album">Thank You</div>
+    </div>
+    <div class="track-duration">3:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">この世の花</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">りんどう峠</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">東京の人さようなら</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">逢いたいなァあの人に</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">東京だョおっ母さん</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">思い出さん今日は</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">からたち日記</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">哀愁のからまつ林</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">花散る下田</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">襟裳岬</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">恋しているんだもん</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">2:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夕月</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">七夕おどり</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">星空に両手を</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ほんきかしら</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">涙の谷間に太陽を</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ほれているのに</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">愛のさざなみ</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">すみだ川</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">流し唄</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">悲しみの宿</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ひろしまの母</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">サーシャわが愛</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">鳳仙花</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:46</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">積木くずし</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夢飾り</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">くちべに挽歌</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">人生いろいろ</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">浪花姉妹</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">あの頃にとどけ</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">あなたを紡いで手毬唄</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">人生はショータイム</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">3:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">風のみち</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ちよこまち</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">愛するあなたへの手紙</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">からたちの小径</div>
+      <div class="track-album">島倉千代子 スーパーヒット・セレクション</div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Take The &quot;A&quot; Train</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Never Make It On Time</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">2:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">I Got Rhythm</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">3:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">For Another Day</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">2:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">God Bless The Child</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">5:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Cool My Heels</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">3:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">You'll Have To Swing It (Mr. Paganini)</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">4:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Bienvenue Dans Ma Vie</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">3:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">First Lady</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">3:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">On The Sunny Side Of The Street / Fool In The Rain</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">2:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Grey Skies</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">3:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Try Try Try</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">3:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Over The Rainbow</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">5:07</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">I Believe</div>
+      <div class="track-album">Nikki</div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Too High</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">3:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Here It Comes</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">3:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hypnotic</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">3:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Forever</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">2:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Soft Hammer</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">5:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Carousel</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">2:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Not Really There</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">3:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hope That You See It Now</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">0:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Spinning Sighs</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">3:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sleepwalking</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">3:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Empty Gun</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">3:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Angels</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Big Balloon</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">2:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Upper Floors</div>
+      <div class="track-album">Forever</div>
+    </div>
+    <div class="track-duration">3:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Channel No.17</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">1:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">early RISER</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">2:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">A Day In The Radio</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Test Room</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">3:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">rocket coaster</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Scene1-launch a spaceship into space→</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">0:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">☆</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">White Drops</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">MILK TEA</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">3:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Scene2 -citybilly lived happily ever after→</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">1:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sneaker Song!</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">3:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">clover</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">2:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">kitchen shock→ (Pancake Party! mix)</div>
+      <div class="track-album">FAKEVOX</div>
+    </div>
+    <div class="track-duration">5:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Sound Of Silence</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">3:07</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Homeward Bound</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">2:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">I Am A Rock</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">2:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Dangling Conversation</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">2:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Scarborough Fair / Canticle</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">3:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The 59th Street Bridge Song (Feelin' Groovy)</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">1:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">A Hazy Shade Of Winter</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">2:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">At The Zoo</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">2:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Fakin' It</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">3:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Mrs. Robinson</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Old Friends / Bookends</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Boxer</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">5:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Bridge Over Troubled Water</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">4:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Cecilia</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">2:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Only Living Boy In New York</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">3:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Song For The Asking</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">1:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">El Condor Pasa (If I Could)</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">3:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">For Emily, Whenever I May Find Her [Live]</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">2:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">America</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">3:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">My Little Town</div>
+      <div class="track-album">The Best Of Simon &amp; Garfunkel</div>
+    </div>
+    <div class="track-duration">3:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Holiday In My Head</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">2:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Your Man</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">3:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Pacific Coast Party</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">2:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">She Turns Me On</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">3:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sister Psychic</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">3:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Out Of Sight</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">2:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Force Field</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">3:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Shoes 'n' Hats</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">2:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hold You High</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">3:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The In Set</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Disenchanted</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">4:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Keep It Down</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">5:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">I'm Believer</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">3:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">All Star</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Walkin' On The Sun</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">3:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Pacific Coast Party (Olav Basoski Remix)</div>
+      <div class="track-album">Smash Mouth</div>
+    </div>
+    <div class="track-duration">7:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">100%</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">2:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Swimsuit Issue</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">2:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Theresa's Sound-World</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">5:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Drunken Butterfly</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Shoot</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">5:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Wish Fulfillment</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">3:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sugar Kane</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">5:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Orange Rolls, Angel's Spit</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Youth Against Fascism</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">3:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Nic Fit</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">0:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">On The Strip</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">5:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Chapel Hill</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">4:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">JC</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Purr</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">4:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Créme Brûlèe</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">2:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Stalker</div>
+      <div class="track-album">Dirty</div>
+    </div>
+    <div class="track-duration">3:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ヒマワリ</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Early summer rain</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Believe</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">little cloud</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">6:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">街</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">君と揺れていたい</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:50</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ゴキゲン鳥 ～crawler is crazy～</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">黒いブーツ ～oh my friend～</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ビューティフル</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Place～</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">OAR</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ミサイル</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">3:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">walk</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">7:07</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">進化論 ～GOOD MORNING! -HELLO! 21st- CENTURY～</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">KURUKURU</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">STRAWBERRY &amp; LION</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Thank you</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">6:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">HARD WORKER</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ROCK STAR</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">未だ見ぬ景色</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">6:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">理由なきNew Days</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">-僕はここにいる-</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">旅の途中</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:27</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">please, please</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">3:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">花は枯れて また咲く</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">青い季節</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ANSWER ～イチバンタダシイコタエ～</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">one summer day</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">5:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">brother &amp; sister</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">3:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">エンドロール</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">stain</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">君と月の光</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">6:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">星</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">青空の破片</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Baby Smile</div>
+      <div class="track-album">ALL SINGLES「A」</div>
+    </div>
+    <div class="track-duration">4:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">SHOW</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">DOWN TOWN</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">4:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">蜃気楼の街</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">風の世界</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ためいきばかり</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">いつも通り</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">すてきなメロディー</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">2:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">今日はなんだか</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">4:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">雨は手のひらにいっぱい</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:50</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">過ぎ去りし日々 -60's Dream-</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">SUGAR</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">5:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">SHOW (DEMO)</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夏の終りに (DEMO)</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:27</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">指切り (DEMO)</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">パレード (DEMO)</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">4:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">すてきなメロディー (DEMO)</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">3:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">愛は幻 (LIVE)</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">4:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">今日はなんだか (LIVE)</div>
+      <div class="track-album">SONGS</div>
+    </div>
+    <div class="track-duration">5:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">You're No Good</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">3:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Dance The Night Away</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">3:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Somebody Get Me A Doctor</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">2:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Bottoms Up!</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">3:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Outta Love Again</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">2:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Light Up The Sky</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">3:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Spanish Fly</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">1:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">D.O.A.</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Women In Love</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Beautiful Girls</div>
+      <div class="track-album">Van Halen II</div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Barricade</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">3:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Text From Sweden</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Keep It Close To Me</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">3:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Haji Awali</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">2:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Remember You At All</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">3:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Yesterday</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">4:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Better When I'm By Your Side</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">3:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Short Truth</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">3:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hemisphere</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">2:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Drachma</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">3:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Souvenir</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">3:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Throwing Smoke</div>
+      <div class="track-album">Yoncalla</div>
+    </div>
+    <div class="track-duration">3:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">SAKURA</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">うるわしきひと</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">青春ライン</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">3:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">茜色の約束</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">4:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">KIRA★KIRA★TRAIN</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ノスタルジア</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">未来惑星</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夏・コイ -2010 version-</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">タユムコトナキナガレノナカデ</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">6:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">今走り出せば</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">4:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">花は桜 君は美し</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">4:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ソプラノ</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">月とあたしと冷蔵庫</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ホットミルク</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">コイスルオトメ</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">気まぐれロマンティック</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ブルーバード</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">じょいふる</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">3:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">心の花を咲かせよう</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">4:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">YELL</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">キミがいる</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ちこくしちゃうよ</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">4:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Happy Smile Again</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ありがとう</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">6:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">雪やまぬ夜二人 -2010 version-</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">くちづけ</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">スピリッツ</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">風と未来</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">残り風</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">なくもんか</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">5:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">帰りたくなったよ</div>
+      <div class="track-album">いきものばかり ～メンバーズBESTセレクション～</div>
+    </div>
+    <div class="track-duration">6:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">勝手にシンドバッド</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">3:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">いとしのエリー</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">C調言葉に御用心</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">栞のテーマ</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">いなせなロコモーション</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夏をあきらめて</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">3:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">チャコの海岸物語</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">匂艶 THE NIGHT CLUB</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">鎌倉物語</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">3:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Bye Bye My Love (U are the one)</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ミス・ブランニュー・デイ (MISS BRAND-NEW DAY)</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">海</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">みんなのうた</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">希望の轍</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">忘れられた Big Wave</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">3:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">真夏の果実</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">YOU</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">シュラバ★ラ★バンバ SHULABA-LA-BAMBA</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">5:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">涙のキッス</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:46</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">さよならベイビー</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">エロティカ・セブン EROTICA SEVEN</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">素敵なバーディー (NO NO BIRDY)</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">5:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">そんなヒロシに騙されて</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">3:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">マンピーのG★SPOT</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">あなただけを ～Summer Heartbreak～</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">5:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Moon Light Lover</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">太陽は罪な奴</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">恋のジャック・ナイフ</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">4:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">愛の言霊 ～Spiritual Message～</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">5:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">平和の琉歌</div>
+      <div class="track-album">海のYeah!!</div>
+    </div>
+    <div class="track-duration">3:23</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">涙のレイテンシ</div>
+      <div class="track-album">感受色ドロップス</div>
+    </div>
+    <div class="track-duration">3:50</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">スゴロク横丁</div>
+      <div class="track-album">感受色ドロップス</div>
+    </div>
+    <div class="track-duration">2:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">牡丹</div>
+      <div class="track-album">感受色ドロップス</div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">てんてこまい</div>
+      <div class="track-album">感受色ドロップス</div>
+    </div>
+    <div class="track-duration">4:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">時間泥棒</div>
+      <div class="track-album">感受色ドロップス</div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">君にうつつ</div>
+      <div class="track-album">感受色ドロップス</div>
+    </div>
+    <div class="track-duration">4:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">悲しき60才</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">恋のホームタウン</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ビキニスタイルのお嬢さん</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ステキなタイミング</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">砂漠の恋の物語</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">GIブルース</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">九ちゃんのズンタタッタ</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">月夜に歩けば</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">九ちゃん音頭</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">何処かで誰かが</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">上を向いて歩こう</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">あの娘の名前はなんてんかな</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ボクの星</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ヒゲの歌</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:27</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">一人ぼっちの二人</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">君なんか君なんか</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">九ちゃんのツンツン節</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">グッバイジョー</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">見上げてごらん夜の星を</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">勉強のチャチャチャ</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">明日があるさ</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夢を育てよう</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">幸せなら手をたたこう</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">手のひらの唄</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">サヨナラ東京</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">君が好き</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ともだち</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">行ってみよう</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">涙くんさようなら</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">真ん中とはじっこ</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">皆んなで笑いましょ</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ジェンカ</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夕焼けの空</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">めぐる糸&amp;仁・義・礼・智・忠・信・孝・悌</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">2:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">あの時の約束</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">4:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">そして思い出</div>
+      <div class="track-album">シングルス</div>
+    </div>
+    <div class="track-duration">3:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">アカシアの雨がやむとき</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">死ぬまで一緒に</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">コーヒー・ルンバ</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">信じていればこそ</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">一対一のブルース</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">2:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">エリカの花散るとき</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">故郷のように</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">2:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">東京ブルース</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">博多ブルース</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">メリケン・ブルース</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">赤坂の夜は更けて</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">女の意地</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">裏町酒場</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">雨の夜曲</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">信じていたい</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">2:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">涙のかわくまで</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">2:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夜霧のむこうに</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">あの人に逢ったら</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">くれないホテル</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">星のナイト・クラブ</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:07</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">気になるあなた</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">神戸で死ねたら</div>
+      <div class="track-album">ゴールデン☆ベスト 西田佐知子</div>
+    </div>
+    <div class="track-duration">3:58</div>
+  </li>
+  </ul>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var artworks = document.querySelectorAll('.artwork[data-videoid]');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var vid = el.getAttribute('data-videoid');
+      if (!vid) return;
+      var img = el.querySelector('img');
+      var ph  = el.querySelector('.placeholder');
+      if (!img) return;
+      img.onload = function() {
+        img.classList.add('loaded');
+        if (ph) ph.style.display = 'none';
+      };
+      img.onerror = function() { /* プレースホルダのまま */ };
+      img.src = 'https://img.youtube.com/vi/' + vid + '/mqdefault.jpg';
+      observer.unobserve(el);
+    });
+  }, { rootMargin: '200px' });
+  artworks.forEach(function(el) { observer.observe(el); });
+});
+</script>
+
+
+<footer class="site-footer">
+  ☕ brewed with love · 2026<br>
+  最終更新: 2026-03-26 22:08
+</footer>
+</body>
+</html>

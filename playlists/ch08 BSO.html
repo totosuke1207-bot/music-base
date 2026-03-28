@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ch08 BSO</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #F0E6D8;
+  color: #3E2E1E;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---- ヘッダー ---- */
+.site-header {
+  text-align: center;
+  padding: 32px 16px 24px;
+  border-bottom: 1px solid #CCBB9F;
+  margin-bottom: 24px;
+}
+.site-header .label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #97836A;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.site-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #5C3D24;
+  margin-bottom: 6px;
+}
+.site-header .subtitle {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- セクションタイトル ---- */
+.section-title {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #8A7356;
+  text-transform: uppercase;
+  margin: 24px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E6D8C4;
+}
+
+/* ---- プレイリストカード（横スクロール） ---- */
+.cards-scroll {
+  overflow-x: auto;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #CCBB9F #F0E6D8;
+}
+.cards-scroll::-webkit-scrollbar { height: 4px; }
+.cards-scroll::-webkit-scrollbar-track { background: #F0E6D8; }
+.cards-scroll::-webkit-scrollbar-thumb { background: #CCBB9F; border-radius: 2px; }
+
+.pl-card {
+  flex: 0 0 160px;
+  background: #E6D8C4;
+  border: 1px solid #CCBB9F;
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-decoration: none;
+  color: #3E2E1E;
+  display: block;
+  transition: background 0.15s;
+}
+.pl-card:hover { background: #CCBB9F; }
+.pl-card .card-name {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pl-card .card-count {
+  font-size: 11px;
+  color: #97836A;
+}
+.pl-card .card-source {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.source-itunes { background: rgba(122,92,62,0.12); color: #7A5C3E; }
+.source-ytmusic { background: rgba(160,82,45,0.12); color: #A0522D; }
+.source-mixed { background: rgba(138,115,86,0.12); color: #8A7356; }
+
+/* ---- プレイリスト一覧リスト ---- */
+.pl-list { list-style: none; }
+.pl-list li {
+  border-bottom: 1px solid #E6D8C4;
+}
+.pl-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  text-decoration: none;
+  color: #3E2E1E;
+  transition: background 0.1s;
+}
+.pl-list a:hover { background: #E6D8C4; border-radius: 4px; }
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-itunes  { background: #7A5C3E; }
+.dot-ytmusic { background: #A0522D; }
+.dot-mixed   { background: #8A7356; }
+.pl-list .pl-name {
+  flex: 1;
+  font-size: 14px;
+}
+.pl-list .pl-meta {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+}
+
+/* ---- 詳細ページ：戻りリンク ---- */
+.back-link {
+  display: inline-block;
+  color: #BCAB93;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 20px 0 16px;
+  padding: 6px 0;
+}
+.back-link:hover { color: #5C3D24; }
+
+/* ---- 詳細ページ：ヘッダー ---- */
+.pl-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #CCBB9F;
+}
+.pl-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #5C3D24;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+.pl-header .pl-info {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- 曲リスト ---- */
+.track-list { list-style: none; }
+.track-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+}
+.track-list li:nth-child(odd) { background: #E6D8C4; border-radius: 4px; }
+
+.artwork {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #CCBB9F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.artwork img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: none;
+}
+.artwork img.loaded { display: block; }
+.artwork .placeholder {
+  font-size: 20px;
+  color: #8A7356;
+  pointer-events: none;
+}
+.artwork .play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.artwork:hover .play-btn { opacity: 1; }
+.artwork .play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+.track-title {
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album a {
+  color: #A0522D;
+  text-decoration: none;
+  font-size: 10px;
+  margin-left: 4px;
+}
+.track-album a:hover { text-decoration: underline; }
+
+.track-duration {
+  font-size: 12px;
+  color: #97836A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- フッター ---- */
+.site-footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 11px;
+  color: #BCAB93;
+  border-top: 1px solid #E6D8C4;
+  margin-top: 32px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a class="back-link" href="../index.html">← プレイリスト一覧</a>
+
+  <div class="pl-header">
+    <h1>ch08 BSO</h1>
+    <div class="pl-info">201 tracks · <span class="source-itunes" style="font-weight:700;">iTunes</span></div>
+  </div>
+
+  <ul class="track-list">
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jingle Bells</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">2:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Boogie Woogie Santa Claus</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">3:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Winter Wonderland</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">2:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Blue Christmas</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">2:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Santa Claus Is Back In Town</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">3:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Baby It's Cold Outside (Duet With Ann-Margret)</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">3:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Nutcracker Suite</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">7:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">(Everybody's Waitin' For) The Man With The Bag</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">2:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sleigh Ride</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">2:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">So They Say It's Christmas</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">4:46</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">O Holy Night</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">4:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Amens</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">0:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jingle Bells [Instrumental]</div>
+      <div class="track-album">Boogie Woogie Christmas</div>
+    </div>
+    <div class="track-duration">2:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">This Cat's On A Hot Tin Roof</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">'49 Mercury Blues</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Lady Luck</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Drive Like Lightning (Crash Like Thunder)</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Trouble Train</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">4:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rock This Town</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">6:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Dirty Boogie</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Honey Man</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Lonely Avenue</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">5:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Caravan</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:27</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Gene &amp; Eddie</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Fishnet Stockings</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">6:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Brand New Cadillac</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Stray Cat Strut</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Gettin' In The Mood</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sleepwalk</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jump Jive An' Wail</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rumble In Brighton</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The House Is Rockin'</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sexy, Sexy</div>
+      <div class="track-album">20 Best Of The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Gettin' In The Mood</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rumble In Brighton</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">This Cat's On A Hot Tin Roof</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">2:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jump Jive An' Wail</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">2:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sexy, Sexy</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">2:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sleepwalk</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Stray Cat Strut</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rock This Town</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">6:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Dirty Boogie</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Brand New Cadillac</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hoodoo Voodoo Doll</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Lady Luck</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">2:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Caravan</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">2:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Pennsylvania 6-5000</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Americano</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">El Diablo</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Scatman Jack</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The House Is Rockin'</div>
+      <div class="track-album">Best Of The Big Band</div>
+    </div>
+    <div class="track-duration">3:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Dig That Crazy Santa Claus [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">2:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sleigh Ride [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">2:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Boogie Woogie Santa Claus [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">7:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Winter Wonderland [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">2:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Santa Claus Is Back In Town [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">4:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">(Everybody's Waiting For) The Man With The Bag [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">2:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Stray Cat Strut / You're A Mean One, Mr. Grinch [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">5:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">'Zat You Santa Claus? [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Angels We Have Heard On High [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">4:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Lonely Avenue [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">5:46</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Run Rudolph Run [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">3:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jingle Bell Rock [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">2:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Blue Christmas [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">3:23</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Fishnet Stockings [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">6:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Nutscracker Suite [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">7:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jingle Bells [Live]</div>
+      <div class="track-album">Christmas Comes Alive [Live]</div>
+    </div>
+    <div class="track-duration">3:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jingle Bells</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Gettin' In The Mood</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Boogie Woogie Santa Claus</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">3:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Nutcracker Suite</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">7:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">You're A Mean One, Mr. Grinch</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Dig That Crazy Santa Claus</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Winter Wonderland</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">(Everybody's Waitin' For) The Man With The Bag</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Angels We Have Heard On High</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">White Christmas</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">5:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Santa Claus Is Coming To Town</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:46</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Baby It's Cold Outside</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">3:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Let It Snow! Let It Snow! Let It Snow!</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">My Favorite Things</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">3:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jingle Bell Rock</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sleigh Ride</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Santa Drives A Hot Rod</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">4:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Christmas Island</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">2:23</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Bach's Bounce</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">3:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Take A Break Guys</div>
+      <div class="track-album">Christmas Rocks: The Best Of Collection</div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Dig That Crazy Santa Claus</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">2:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Angels We Have Heard On High</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Gettin' In The Mood (For Christmas)</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">White Christmas</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">5:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Let It Snow! Let It Snow! Let It Snow!</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">2:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">'Zat You Santa Claus?</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">3:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hey Santa!</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">My Favorite Things</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">3:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">You're A Mean One, Mr. Grinch</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">2:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Cool Yule</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">2:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jingle Bell Rock</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">2:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Santa Drives A Hot Rod</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">What Are You Doing New Year\'s Eve</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Christmas Island</div>
+      <div class="track-album">Dig That Crazy Christmas</div>
+    </div>
+    <div class="track-duration">2:23</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">This Cat's On A Hot Tin Roof</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">2:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Dirty Boogie</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">3:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">This Old House</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">3:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Let's Live It Up</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sleepwalk</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">3:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jump Jive An' Wail</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">2:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">You're The Boss</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">3:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rock This Town</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">6:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Since I Don't Have You</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Switchblade 327</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Nosey Joe</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">2:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hollywood Nocturne</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">5:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">As Long As I'm Singin'</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Fly Juice</div>
+      <div class="track-album">Dirty Boogie</div>
+    </div>
+    <div class="track-duration">3:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The House Is Rockin'</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">3:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hoodoo Voodoo Doll</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">3:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Town Without Pity</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">4:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rumble In Brighton</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Man With The Magic Touch</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">3:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Ghost Radio</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">3:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">(Everytime I Hear) That Mellow Saxaphone</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">3:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Buzz Buzz</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">3:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">My Baby Only Cares For Me</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hey, Louis Prima</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">2:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sammy Davis City</div>
+      <div class="track-album">Guitar Slinger</div>
+    </div>
+    <div class="track-duration">3:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hawaii Five-O</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">2:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">This Cat's On A Hot Tin Roof</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">2:23</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Dirty Boogie</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">3:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jumpin' East Of Java</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Footloose Doll</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Gloria</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Drive Like Lightning (Crash Like Thunder)</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">4:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Caravan</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">2:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Americano</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">3:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sleepwalk</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">4:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Stray Cat Strut</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">5:00</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jump Jive An' Wail</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">4:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Pennsylvania 6-5000</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Gettin' In The Mood</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">3:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Get Me To The Church On Time</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">2:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rock This Town</div>
+      <div class="track-album">Jumpin' East Of Java [Live]</div>
+    </div>
+    <div class="track-duration">6:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Luck Be A Lady</div>
+      <div class="track-album">Luck Be A Lady EP</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Let It Snow, Let It Snow, Let It Snow</div>
+      <div class="track-album">Luck Be A Lady EP</div>
+    </div>
+    <div class="track-duration">2:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Run Rudolph Run</div>
+      <div class="track-album">Luck Be A Lady EP</div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">What Are You Doin' New Year's Eve</div>
+      <div class="track-album">Luck Be A Lady EP</div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Cactus Christmas</div>
+      <div class="track-album">Luck Be A Lady EP</div>
+    </div>
+    <div class="track-duration">2:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rockinaround The Christmas Tree</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">2:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Yabba Dabba Yuletide</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">2:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Most Wonderul Time Of The Year</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">2:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rockabilly Rudolph</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">2:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Here Comes Santa Claus</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">4:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Have Yourself A Merry Little Christmas</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">3:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Swingin' Joy</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">2:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Carol Of The Bells</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">2:23</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Little Jack Frost</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">2:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Hark! The Herald Angels Sing</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">2:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Yabba Dabba Yuletide(Extended)</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">3:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Deck The Halls(Bonus Track For Japan)</div>
+      <div class="track-album">Rockin'rudolph</div>
+    </div>
+    <div class="track-duration">2:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Lady Luck</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Ball And Chain</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sittin'On It All The Time</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Good Rockin' Daddy</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">September Skies</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Brand New Cadillac</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">There's A Rainbow 'Round My Shoulder</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Route 66</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Your True Love</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">A Nightinggale Sang In Bekeley Square</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">2:46</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Straight Up</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Drink That Bottle Down</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">4:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Stray Cat Strut</div>
+      <div class="track-album">The Brian Setzer Orchestra</div>
+    </div>
+    <div class="track-duration">3:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Pennsylvania 6-5000</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jumpin' East Of Java</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">3:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Crazy Little Thing Called Love</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">2:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Americano</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">3:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">If You Can't Rock Me</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">2:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Gettin' In The Mood</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">3:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Drive Like Lightning (Crash Like Thunder)</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Mack The Knife</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">2:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Caravan</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">2:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Footloose Doll</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">3:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">From Here To Eternity</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">2:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">That's The Kind Of Sugar Papa Likes</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">2:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">'49 Mercury Blues</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">2:50</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Jukebox</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">3:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Gloria</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">3:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Rock-A-Beatin' Boogie'</div>
+      <div class="track-album">Vavoom!</div>
+    </div>
+    <div class="track-duration">2:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Take The 5th</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">4:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">One More Night With You</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Wolfgang's Big Night Out</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">2:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Honey Man</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">2:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Yes We Can Can</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">2:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Swingin' Willie</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Sabre Dance</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">3:00</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">For Lisa</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">3:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Here Comes The Broad</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">3:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">1812 Overdrive</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">3:46</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Some River In Europe</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">4:27</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Take A Break Guys</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Bach's Bounce</div>
+      <div class="track-album">Wolfgang's Big Night Out</div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  </ul>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var artworks = document.querySelectorAll('.artwork[data-videoid]');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var vid = el.getAttribute('data-videoid');
+      if (!vid) return;
+      var img = el.querySelector('img');
+      var ph  = el.querySelector('.placeholder');
+      if (!img) return;
+      img.onload = function() {
+        img.classList.add('loaded');
+        if (ph) ph.style.display = 'none';
+      };
+      img.onerror = function() { /* プレースホルダのまま */ };
+      img.src = 'https://img.youtube.com/vi/' + vid + '/mqdefault.jpg';
+      observer.unobserve(el);
+    });
+  }, { rootMargin: '200px' });
+  artworks.forEach(function(el) { observer.observe(el); });
+});
+</script>
+
+
+<footer class="site-footer">
+  ☕ brewed with love · 2026<br>
+  最終更新: 2026-03-26 22:08
+</footer>
+</body>
+</html>

@@ -1,0 +1,3311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATR 100th</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #F0E6D8;
+  color: #3E2E1E;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---- ヘッダー ---- */
+.site-header {
+  text-align: center;
+  padding: 32px 16px 24px;
+  border-bottom: 1px solid #CCBB9F;
+  margin-bottom: 24px;
+}
+.site-header .label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #97836A;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.site-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #5C3D24;
+  margin-bottom: 6px;
+}
+.site-header .subtitle {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- セクションタイトル ---- */
+.section-title {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #8A7356;
+  text-transform: uppercase;
+  margin: 24px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E6D8C4;
+}
+
+/* ---- プレイリストカード（横スクロール） ---- */
+.cards-scroll {
+  overflow-x: auto;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #CCBB9F #F0E6D8;
+}
+.cards-scroll::-webkit-scrollbar { height: 4px; }
+.cards-scroll::-webkit-scrollbar-track { background: #F0E6D8; }
+.cards-scroll::-webkit-scrollbar-thumb { background: #CCBB9F; border-radius: 2px; }
+
+.pl-card {
+  flex: 0 0 160px;
+  background: #E6D8C4;
+  border: 1px solid #CCBB9F;
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-decoration: none;
+  color: #3E2E1E;
+  display: block;
+  transition: background 0.15s;
+}
+.pl-card:hover { background: #CCBB9F; }
+.pl-card .card-name {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pl-card .card-count {
+  font-size: 11px;
+  color: #97836A;
+}
+.pl-card .card-source {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.source-itunes { background: rgba(122,92,62,0.12); color: #7A5C3E; }
+.source-ytmusic { background: rgba(160,82,45,0.12); color: #A0522D; }
+.source-mixed { background: rgba(138,115,86,0.12); color: #8A7356; }
+
+/* ---- プレイリスト一覧リスト ---- */
+.pl-list { list-style: none; }
+.pl-list li {
+  border-bottom: 1px solid #E6D8C4;
+}
+.pl-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  text-decoration: none;
+  color: #3E2E1E;
+  transition: background 0.1s;
+}
+.pl-list a:hover { background: #E6D8C4; border-radius: 4px; }
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-itunes  { background: #7A5C3E; }
+.dot-ytmusic { background: #A0522D; }
+.dot-mixed   { background: #8A7356; }
+.pl-list .pl-name {
+  flex: 1;
+  font-size: 14px;
+}
+.pl-list .pl-meta {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+}
+
+/* ---- 詳細ページ：戻りリンク ---- */
+.back-link {
+  display: inline-block;
+  color: #BCAB93;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 20px 0 16px;
+  padding: 6px 0;
+}
+.back-link:hover { color: #5C3D24; }
+
+/* ---- 詳細ページ：ヘッダー ---- */
+.pl-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #CCBB9F;
+}
+.pl-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #5C3D24;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+.pl-header .pl-info {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- 曲リスト ---- */
+.track-list { list-style: none; }
+.track-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+}
+.track-list li:nth-child(odd) { background: #E6D8C4; border-radius: 4px; }
+
+.artwork {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #CCBB9F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.artwork img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: none;
+}
+.artwork img.loaded { display: block; }
+.artwork .placeholder {
+  font-size: 20px;
+  color: #8A7356;
+  pointer-events: none;
+}
+.artwork .play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.artwork:hover .play-btn { opacity: 1; }
+.artwork .play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+.track-title {
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album a {
+  color: #A0522D;
+  text-decoration: none;
+  font-size: 10px;
+  margin-left: 4px;
+}
+.track-album a:hover { text-decoration: underline; }
+
+.track-duration {
+  font-size: 12px;
+  color: #97836A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- フッター ---- */
+.site-footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 11px;
+  color: #BCAB93;
+  border-top: 1px solid #E6D8C4;
+  margin-top: 32px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a class="back-link" href="../index.html">← プレイリスト一覧</a>
+
+  <div class="pl-header">
+    <h1>ATR 100th</h1>
+    <div class="pl-info">299 tracks · <span class="source-itunes" style="font-weight:700;">iTunes</span></div>
+  </div>
+
+  <ul class="track-list">
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">私の薔薇を喰みなさい</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ALICE同罪イノセント</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ローズ家の双子達</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">百合の日々は追憶の中に潜み薫る</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">5:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">乙女の贖い</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">令嬢薔薇図鑑</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">薔薇美と百合寧の不思議なホテル</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Lolicate</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">à la cuisine</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">少女と水蜜桃</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Royal Academy of Gothic Lolita</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">禁じられた遊び (strings Ver.)</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">聖少女領域 (orchestra Ver.)</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">薔薇獄乙女 (strings Ver.)</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Fräulein Rose</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">今宵、碧い森深く</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">5:23</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">凶夢伝染</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">雪華懺悔心中</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夜見のたそがれの、うつろなる蒼き瞳の。</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">5:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">血の断章</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">六道輪廻サバイバル</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">禁書</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">少女蜜葬～Le sang et le miel</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">3:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">北京LOVERS</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">阿芙蓉寝台</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">蓮華幽恋</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">5:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">眼帯兎と包帯羊のMärchen</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">8:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">朗読する女中と小さな令嬢</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">女化生舞楽図</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">赤い蝋燭と金魚</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">4:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">秘密の花薗</div>
+      <div class="track-album">血と蜜～Anthology of Gothic Lolita &amp; Horror</div>
+    </div>
+    <div class="track-duration">5:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">飛燕</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">LOSER</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ピースサイン</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">3:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">砂の惑星</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">orion</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">かいじゅうのマーチ</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Moonlight</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">春雷</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">fogbound</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ナンバーナイン</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">アリス</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">3:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Nighthawks</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">打上花火</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">灰色と青</div>
+      <div class="track-album">BOOTLEG</div>
+    </div>
+    <div class="track-duration">5:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Part Of Your World</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">3:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Beauty And The Beast</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">4:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">A Whole New World</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Colors Of The Wind</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">4:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Someday</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Reflection</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">True To Your Heart</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">You'll Be In My Heart</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">4:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">When She Loved Me</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">That's How You Know</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">3:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">I See The Light</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Let It Go</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">3:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">A Dream Is A Wish Your Heart Makes</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">1:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Some Day My Prince Will Come</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">When You Wish Upon A Star</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">2:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Can You Feel The Love Tonight</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ 洋楽盤</div>
+    </div>
+    <div class="track-duration">5:23</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">いつか王子様が</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">3:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">星に願いを</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">3:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">パート・オブ・ユア・ワールド　</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">3:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">美女と野獣</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">3:54</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ホール・ニュー・ワールド</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">6:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">愛を感じて</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">3:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ユール・ビー・イン・マイ・ハート</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">4:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">想いを伝えて</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">4:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">輝く未来</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">3:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">自由への扉</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">2:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">WONDER Volt　</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">シュガー・ラッシュ　</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">3:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">レット・イット・ゴー ～ありのままで～</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">いつか夢で</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Story (English Version)</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">4:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夢はひそかに (Duet version)</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～邦楽盤</div>
+    </div>
+    <div class="track-duration">1:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ジョジョ ～その血の運命～</div>
+      <div class="track-album">ジョジョの奇妙な冒険 THEME SONG BEST「Generation」</div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">BLOODY STREAM</div>
+      <div class="track-album">ジョジョの奇妙な冒険 THEME SONG BEST「Generation」</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ROUNDABOUT</div>
+      <div class="track-album">ジョジョの奇妙な冒険 THEME SONG BEST「Generation」</div>
+    </div>
+    <div class="track-duration">8:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">STAND PROUD</div>
+      <div class="track-album">ジョジョの奇妙な冒険 THEME SONG BEST「Generation」</div>
+    </div>
+    <div class="track-duration">4:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Walk Like An Egyptian</div>
+      <div class="track-album">ジョジョの奇妙な冒険 THEME SONG BEST「Generation」</div>
+    </div>
+    <div class="track-duration">3:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ジョジョ その血の記憶 ～end of THE WORLD～</div>
+      <div class="track-album">ジョジョの奇妙な冒険 THEME SONG BEST「Generation」</div>
+    </div>
+    <div class="track-duration">4:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Last Train Home</div>
+      <div class="track-album">ジョジョの奇妙な冒険 THEME SONG BEST「Generation」</div>
+    </div>
+    <div class="track-duration">5:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">アク役◇協奏曲</div>
+      <div class="track-album">ジョジョの奇妙な冒険 THEME SONG BEST「Generation」</div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">風の谷のナウシカ (風の谷のナウシカ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:07</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">君をのせて (天空の城ラピュタ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">さんぽ (となりのトトロ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">2:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">となりのトトロ (となりのトトロ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">はにゅうの宿 (火垂るの墓)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">2:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ルージュの伝言 (魔女の宅急便)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">やさしさに包まれたなら (魔女の宅急便)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">愛は花、君はその種子 (おもひでぽろぽろ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:02</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">さくらんぼの実る頃 (紅の豚)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">2:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">時には昔の話を (紅の豚)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">海になれたら (海がきこえる)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">アジアのこの街で (平成狸合戦ぽんぽこ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">5:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">いつでも誰かが (平成狸合戦ぽんぽこ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">5:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">カントリー・ロード (耳をすませば)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">On Your Mark (On Your Mark)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">6:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">もののけ姫 (もののけ姫)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ケ・セラ・セラ (ホーホケキョ となりの山田くん)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:18</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ひとりぼっちはやめた (ホーホケキョ となりの山田くん)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">いつも何度でも (千と千尋の神隠し)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">風になる (猫の恩返し)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">No Woman, No Cry (ギブリーズ episode2)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">5:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">世界の約束 (ハウルの動く城)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">テルーの唄 (ゲド戦記)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">時の歌 (ゲド戦記)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:55</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">海のおかあさん (崖の上のポニョ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">2:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">崖の上のポニョ (崖の上のポニョ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">2:46</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The Neglected Garden (荒れた庭) (借りぐらしのアリエッティ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Arrietty's Song (借りぐらしのアリエッティ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:27</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夜明け～朝ごはんの歌 (コクリコ坂から)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">上を向いて歩こう (コクリコ坂から)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">さよならの夏 ～コクリコ坂から～ (コクリコ坂から)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ひこうき雲 (風立ちぬ)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">3:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">いのちの記憶 (かぐや姫の物語)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">5:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">わらべ唄 (かぐや姫の物語)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">0:50</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">天女の歌 (かぐや姫の物語)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">1:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Fine On The Outside (思い出のマーニー)</div>
+      <div class="track-album">スタジオジブリの歌 増補盤</div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">1..Overture</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">2:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">2.Main Title</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">1:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">3.Main Title</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">2:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">4.A Dream Is A Wish Your Heart Makes</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">4:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">5.Main Title(Alice In Wonderland)</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">2:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">6.Main Title(The Second To The Right)/All This Has Happened Before</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">2:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">7.Main Title(Bella Notte)/The Wag Of Dog's Tail</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">2:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">8.Main Title/Once Upon A Dream/Prologue</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">2:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">9.Overture</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">2:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">10.Happy Ending</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">3:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">11.Transformation</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">5:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">12.Happy End In Agrabah</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">13.The Title</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">14.King Of Pride Rock</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">5:58</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">15.Kingdom Celebration</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">1:50</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">16.Main Titles</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">2:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">17.Wreck-It Ralph</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">1:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">18.Epilogue</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ アニメーション版</div>
+    </div>
+    <div class="track-duration">3:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">1.Overture</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">3:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">2.Theme From TRON</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">1:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">3.James'Dream</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">1:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">4.He's A Pirate</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">1:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">5.To Aslan's Camp</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">3:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">6.Wheel Of Fortune</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">6:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">7.Up Is Down</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">2:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">8.Enchanted Suite</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">4:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">9.Return Of The Lion</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">10.Alice'sTheme</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">5:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">11.The Prince Of Persia</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">5:20</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">12.Sorcerer's Apprentice</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">3:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">13.TRON Legacy(End Titles)</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">3:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">14.End Credits</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">1:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">15.The Queen Of Faerieland</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">3:25</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">16.La Valse de L'Amour</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">2:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">17.Kingsleigh &amp; Kingsleigh</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">1:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">18.Main Title(Captain Nemo's Theme)</div>
+      <div class="track-album">Dream ～Disney Greatest Songs～ ライブアクションベスト版</div>
+    </div>
+    <div class="track-duration">2:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">うれしい! たのしい! 大好き!</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:07</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">決戦は金曜日</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">JET!!!</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">連れてって 連れてって</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">大阪LOVER</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">愛がたどりつく場所</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Ring! Ring! Ring!</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Eyes to me</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">時間旅行</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">The signs of LOVE</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">星空が映る海</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">未来予想図 -VERSION '07-</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">未来予想図II -VERSION '07-</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">7:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ア・イ・シ・テ・ルのサイン ～わたしたちの未来予想図～</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:40</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">WINTER SONG</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">LOVE LOVE LOVE</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">あの夏の花火 -SENKOU-HANABI VERSION-</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">すき</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">愛してる 愛してた</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">三日月</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:13</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">めまい</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">マスカラまつげ</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">もしも雪なら</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">やさしいキスをして</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">悲しいKiss</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">忘れないで</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">SNOW DANCE</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">LAT.43°N ～forty-three degrees north latitude～</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">6:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">SAYONARA</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">あなたに会いたくて</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">琥珀の月</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">沈没船のモンキーガール</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">2:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">その先へ</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">朝がまた来る</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ねぇ</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">AGAIN</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:48</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">空を読む</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">何度でも</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">きみにしか聞こえない</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">さぁ鐘を鳴らせ</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">TRUE, BABY TRUE.</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">24/7 -TWENTY FOUR/SEVEN-</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">サンキュ.</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">眼鏡越しの空</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">笑顔の行方</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">HAPPY HAPPY BIRTHDAY</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">1:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">あなたにサラダ</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">MERRY-LIFE-GOES-ROUND</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">晴れたらいいね</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">3:17</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">またね</div>
+      <div class="track-album">DREAMS COME TRUE THE BEST! 私のドリカム</div>
+    </div>
+    <div class="track-duration">5:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">TYCOON</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">1:10</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Q.E.D.</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">3:42</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">シリウス</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">4:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">SHOUT LOVE</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">4:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">IDEAL REALITY</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">4:14</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">LONE WOLF</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">5:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">DECIDED</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">4:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">PRAYING RUN</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">6:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ALL ALONE</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">5:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">一滴の影響</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">4:47</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ほんの少し</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">5:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">僕の言葉ではない これは僕達の言葉</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">WE ARE GO</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">4:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Collide</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">奏全域</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">3:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">I LOVE THE WORLD</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">エミュー</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">3:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">終焉</div>
+      <div class="track-album">TYCOON</div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ヒバリのこころ</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夏の魔物</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">魔女旅に出る</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">惑星のかけら</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">5:26</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">日なたの窓に憧れて</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">6:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">裸のままで</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">君が思い出になる前に</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">5:04</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">空も飛べるはず</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">青い車</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">スパイダー</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:45</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ロビンソン</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">涙がキラリ☆</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:59</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">チェリー</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">渚</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">スカーレット</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:33</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夢じゃない</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">運命の人</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">5:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">冷たい頬</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">楓</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">5:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">流れ星</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">5:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ホタル</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">メモリーズ</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">遥か</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夢追い虫</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">さわって・変わって</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ハネモノ</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">水色の街</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">スターゲイザー</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">正夢</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">5:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">春の歌</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">魔法のコトバ</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ルキンフォー</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">群青</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">若葉</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:32</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">君は太陽</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">5:06</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">つぐみ</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">シロクマ</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:49</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">タイム・トラベル</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">さらさら</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">愛のことば -2014mix-</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">雪風</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:08</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">みなと</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ヘビーメロウ</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">歌ウサギ</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">1987→</div>
+      <div class="track-album">CYCLE HIT 1991-2017 Spitz Complete Single Collection</div>
+    </div>
+    <div class="track-duration">2:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">テレキャスター・ストライプ (全知全能 ver.)</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">3:52</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">BLUE</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">2:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">人魚 (全知全能 ver.)</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">3:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">フレミング</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">エレクトリック・パブリック (全知全能 ver.)</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">3:37</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">サレンダー</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">3:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">夜明けのオレンジ (全知全能 ver.)</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">3:24</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">顔も覚えてない</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">3:16</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ジェット・ラグ</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">3:03</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">シンクロニシカ (全知全能 ver.)</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">4:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">極楽灯</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">4:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ショートショート</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">レム</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">4:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">ポルカドット・スティングレイ (全知全能 ver.)</div>
+      <div class="track-album">全知全能</div>
+    </div>
+    <div class="track-duration">5:34</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">戦 -ikusa-</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">3:39</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">星月夜</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">Perfect Blue</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">4:53</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">追憶</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">5:15</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">鋼 -HAGANE-</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">4:22</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">風鈴の唄うたい</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">4:43</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">華火</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">郷愁の空</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">4:56</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">暁ノ糸</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">3:28</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">白斑</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">なでしこ桜</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">4:44</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">反撃の刃</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">千本桜</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">華振舞</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">5:11</div>
+  </li>
+  <li>
+    <div class="artwork">
+        <span class="placeholder">♪</span>
+      </div>
+    <div class="track-info">
+      <div class="track-title">地球最後の告白を</div>
+      <div class="track-album">八奏絵巻 [初回盤]</div>
+    </div>
+    <div class="track-duration">4:38</div>
+  </li>
+  </ul>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var artworks = document.querySelectorAll('.artwork[data-videoid]');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var vid = el.getAttribute('data-videoid');
+      if (!vid) return;
+      var img = el.querySelector('img');
+      var ph  = el.querySelector('.placeholder');
+      if (!img) return;
+      img.onload = function() {
+        img.classList.add('loaded');
+        if (ph) ph.style.display = 'none';
+      };
+      img.onerror = function() { /* プレースホルダのまま */ };
+      img.src = 'https://img.youtube.com/vi/' + vid + '/mqdefault.jpg';
+      observer.unobserve(el);
+    });
+  }, { rootMargin: '200px' });
+  artworks.forEach(function(el) { observer.observe(el); });
+});
+</script>
+
+
+<footer class="site-footer">
+  ☕ brewed with love · 2026<br>
+  最終更新: 2026-03-26 22:08
+</footer>
+</body>
+</html>

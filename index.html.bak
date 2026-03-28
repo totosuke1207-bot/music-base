@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>珈琲と音楽 — Music Library</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #F0E6D8;
+  color: #3E2E1E;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---- ヘッダー ---- */
+.site-header {
+  text-align: center;
+  padding: 32px 16px 24px;
+  border-bottom: 1px solid #CCBB9F;
+  margin-bottom: 24px;
+}
+.site-header .label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #97836A;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.site-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #5C3D24;
+  margin-bottom: 6px;
+}
+.site-header .subtitle {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- セクションタイトル ---- */
+.section-title {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #8A7356;
+  text-transform: uppercase;
+  margin: 24px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E6D8C4;
+}
+
+/* ---- プレイリストカード（横スクロール） ---- */
+.cards-scroll {
+  overflow-x: auto;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #CCBB9F #F0E6D8;
+}
+.cards-scroll::-webkit-scrollbar { height: 4px; }
+.cards-scroll::-webkit-scrollbar-track { background: #F0E6D8; }
+.cards-scroll::-webkit-scrollbar-thumb { background: #CCBB9F; border-radius: 2px; }
+
+.pl-card {
+  flex: 0 0 160px;
+  background: #E6D8C4;
+  border: 1px solid #CCBB9F;
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-decoration: none;
+  color: #3E2E1E;
+  display: block;
+  transition: background 0.15s;
+}
+.pl-card:hover { background: #CCBB9F; }
+.pl-card .card-name {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pl-card .card-count {
+  font-size: 11px;
+  color: #97836A;
+}
+.pl-card .card-source {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.source-itunes { background: rgba(122,92,62,0.12); color: #7A5C3E; }
+.source-ytmusic { background: rgba(160,82,45,0.12); color: #A0522D; }
+.source-mixed { background: rgba(138,115,86,0.12); color: #8A7356; }
+
+/* ---- プレイリスト一覧リスト ---- */
+.pl-list { list-style: none; }
+.pl-list li {
+  border-bottom: 1px solid #E6D8C4;
+}
+.pl-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  text-decoration: none;
+  color: #3E2E1E;
+  transition: background 0.1s;
+}
+.pl-list a:hover { background: #E6D8C4; border-radius: 4px; }
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-itunes  { background: #7A5C3E; }
+.dot-ytmusic { background: #A0522D; }
+.dot-mixed   { background: #8A7356; }
+.pl-list .pl-name {
+  flex: 1;
+  font-size: 14px;
+}
+.pl-list .pl-meta {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+}
+
+/* ---- 詳細ページ：戻りリンク ---- */
+.back-link {
+  display: inline-block;
+  color: #BCAB93;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 20px 0 16px;
+  padding: 6px 0;
+}
+.back-link:hover { color: #5C3D24; }
+
+/* ---- 詳細ページ：ヘッダー ---- */
+.pl-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #CCBB9F;
+}
+.pl-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #5C3D24;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+.pl-header .pl-info {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- 曲リスト ---- */
+.track-list { list-style: none; }
+.track-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+}
+.track-list li:nth-child(odd) { background: #E6D8C4; border-radius: 4px; }
+
+.artwork {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #CCBB9F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.artwork img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: none;
+}
+.artwork img.loaded { display: block; }
+.artwork .placeholder {
+  font-size: 20px;
+  color: #8A7356;
+  pointer-events: none;
+}
+.artwork .play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.artwork:hover .play-btn { opacity: 1; }
+.artwork .play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+.track-title {
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album a {
+  color: #A0522D;
+  text-decoration: none;
+  font-size: 10px;
+  margin-left: 4px;
+}
+.track-album a:hover { text-decoration: underline; }
+
+.track-duration {
+  font-size: 12px;
+  color: #97836A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- フッター ---- */
+.site-footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 11px;
+  color: #BCAB93;
+  border-top: 1px solid #E6D8C4;
+  margin-top: 32px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="site-header">
+    <div class="label">Music Library</div>
+    <h1>珈琲と音楽</h1>
+    <div class="subtitle">23191 tracks · 133 playlists</div>
+  </header>
+
+  <p class="section-title">Top Playlists</p>
+  <div class="cards-scroll">
+    <a class="pl-card" href="playlists/ch05 Electro swing.html">
+      <div class="card-name">ch05 Electro swing</div>
+      <div class="card-count">829 tracks</div>
+      <span class="card-source source-itunes">iTunes</span>
+    </a>
+    <a class="pl-card" href="playlists/ch09 Jazz.html">
+      <div class="card-name">ch09 Jazz</div>
+      <div class="card-count">692 tracks</div>
+      <span class="card-source source-itunes">iTunes</span>
+    </a>
+    <a class="pl-card" href="playlists/ch03 谷山浩子.html">
+      <div class="card-name">ch03 谷山浩子</div>
+      <div class="card-count">405 tracks</div>
+      <span class="card-source source-itunes">iTunes</span>
+    </a>
+    <a class="pl-card" href="playlists/ATR 076th.html">
+      <div class="card-name">ATR 076th</div>
+      <div class="card-count">379 tracks</div>
+      <span class="card-source source-itunes">iTunes</span>
+    </a>
+    <a class="pl-card" href="playlists/ch12 ALI PROJECT.html">
+      <div class="card-name">ch12 ALI PROJECT</div>
+      <div class="card-count">353 tracks</div>
+      <span class="card-source source-itunes">iTunes</span>
+    </a>
+    <a class="pl-card" href="playlists/ATR 052th.html">
+      <div class="card-name">ATR 052th</div>
+      <div class="card-count">348 tracks</div>
+      <span class="card-source source-itunes">iTunes</span>
+    </a>
+  </div>
+
+  <p class="section-title">All Playlists</p>
+  <ul class="pl-list">
+  <li>
+    <a href="playlists/ch05 Electro swing.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch05 Electro swing</span>
+      <span class="pl-meta">829 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch09 Jazz.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch09 Jazz</span>
+      <span class="pl-meta">692 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch03 谷山浩子.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch03 谷山浩子</span>
+      <span class="pl-meta">405 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 076th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 076th</span>
+      <span class="pl-meta">379 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch12 ALI PROJECT.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch12 ALI PROJECT</span>
+      <span class="pl-meta">353 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 052th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 052th</span>
+      <span class="pl-meta">348 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 053th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 053th</span>
+      <span class="pl-meta">325 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch Do as.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">ch Do as</span>
+      <span class="pl-meta">315 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 100th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 100th</span>
+      <span class="pl-meta">299 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 086th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 086th</span>
+      <span class="pl-meta">289 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATS 004th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATS 004th</span>
+      <span class="pl-meta">280 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 095th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 095th</span>
+      <span class="pl-meta">275 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 025th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 025th</span>
+      <span class="pl-meta">274 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 033th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 033th</span>
+      <span class="pl-meta">266 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch 上海アリス幻樂団.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">ch 上海アリス幻樂団</span>
+      <span class="pl-meta">260 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 090th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 090th</span>
+      <span class="pl-meta">256 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 087th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 087th</span>
+      <span class="pl-meta">246 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch04 林檎.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch04 林檎</span>
+      <span class="pl-meta">242 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch ポルノ.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">ch ポルノ</span>
+      <span class="pl-meta">240 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 060th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 060th</span>
+      <span class="pl-meta">237 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATY001st.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">ATY001st</span>
+      <span class="pl-meta">225 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 077th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 077th</span>
+      <span class="pl-meta">218 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 070th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 070th</span>
+      <span class="pl-meta">212 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch  ZUN.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">ch  ZUN</span>
+      <span class="pl-meta">211 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 030th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 030th</span>
+      <span class="pl-meta">202 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch08 BSO.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch08 BSO</span>
+      <span class="pl-meta">201 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 018th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 018th</span>
+      <span class="pl-meta">199 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 031th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 031th</span>
+      <span class="pl-meta">198 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 044th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 044th</span>
+      <span class="pl-meta">196 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 097th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 097th</span>
+      <span class="pl-meta">194 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 015th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 015th</span>
+      <span class="pl-meta">190 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 024th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 024th</span>
+      <span class="pl-meta">188 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 050th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 050th</span>
+      <span class="pl-meta">188 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 014th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 014th</span>
+      <span class="pl-meta">185 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 071th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 071th</span>
+      <span class="pl-meta">185 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 057th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 057th</span>
+      <span class="pl-meta">182 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 002nd.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 002nd</span>
+      <span class="pl-meta">182 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATS 006th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATS 006th</span>
+      <span class="pl-meta">182 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 012th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 012th</span>
+      <span class="pl-meta">181 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 043th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 043th</span>
+      <span class="pl-meta">178 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATS 001st.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATS 001st</span>
+      <span class="pl-meta">178 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 016th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 016th</span>
+      <span class="pl-meta">176 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 080th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 080th</span>
+      <span class="pl-meta">175 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 081th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 081th</span>
+      <span class="pl-meta">172 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 042th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 042th</span>
+      <span class="pl-meta">171 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 017th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 017th</span>
+      <span class="pl-meta">170 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 045th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 045th</span>
+      <span class="pl-meta">169 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 059th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 059th</span>
+      <span class="pl-meta">168 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 048th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 048th</span>
+      <span class="pl-meta">168 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 011th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 011th</span>
+      <span class="pl-meta">168 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 026th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 026th</span>
+      <span class="pl-meta">167 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 098th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 098th</span>
+      <span class="pl-meta">165 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 061th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 061th</span>
+      <span class="pl-meta">162 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 029th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 029th</span>
+      <span class="pl-meta">162 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 037th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 037th</span>
+      <span class="pl-meta">161 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 078th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 078th</span>
+      <span class="pl-meta">161 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 013th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 013th</span>
+      <span class="pl-meta">161 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 041th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 041th</span>
+      <span class="pl-meta">160 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 073th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 073th</span>
+      <span class="pl-meta">159 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 075th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 075th</span>
+      <span class="pl-meta">159 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 084th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 084th</span>
+      <span class="pl-meta">158 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 006th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 006th</span>
+      <span class="pl-meta">157 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 032th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 032th</span>
+      <span class="pl-meta">156 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 008th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 008th</span>
+      <span class="pl-meta">156 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 040th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 040th</span>
+      <span class="pl-meta">155 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 005th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 005th</span>
+      <span class="pl-meta">154 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 009th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 009th</span>
+      <span class="pl-meta">154 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 019th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 019th</span>
+      <span class="pl-meta">154 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 054th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 054th</span>
+      <span class="pl-meta">153 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 028th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 028th</span>
+      <span class="pl-meta">153 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 034th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 034th</span>
+      <span class="pl-meta">153 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 093th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 093th</span>
+      <span class="pl-meta">152 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 003rd.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 003rd</span>
+      <span class="pl-meta">151 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 088th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 088th</span>
+      <span class="pl-meta">151 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 047th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 047th</span>
+      <span class="pl-meta">150 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 063th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 063th</span>
+      <span class="pl-meta">149 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 046th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 046th</span>
+      <span class="pl-meta">149 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 062th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 062th</span>
+      <span class="pl-meta">148 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 085th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 085th</span>
+      <span class="pl-meta">148 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 082th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 082th</span>
+      <span class="pl-meta">148 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 039th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 039th</span>
+      <span class="pl-meta">147 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 021th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 021th</span>
+      <span class="pl-meta">147 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 065th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 065th</span>
+      <span class="pl-meta">147 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 096th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 096th</span>
+      <span class="pl-meta">146 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 089th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 089th</span>
+      <span class="pl-meta">146 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 038th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 038th</span>
+      <span class="pl-meta">145 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 020th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 020th</span>
+      <span class="pl-meta">145 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 092th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 092th</span>
+      <span class="pl-meta">145 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 001st.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 001st</span>
+      <span class="pl-meta">144 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 099th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 099th</span>
+      <span class="pl-meta">143 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 064th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 064th</span>
+      <span class="pl-meta">143 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 056th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 056th</span>
+      <span class="pl-meta">143 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch F.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">ch F</span>
+      <span class="pl-meta">143 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 023th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 023th</span>
+      <span class="pl-meta">142 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 036th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 036th</span>
+      <span class="pl-meta">142 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 074th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 074th</span>
+      <span class="pl-meta">142 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 022th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 022th</span>
+      <span class="pl-meta">141 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 051th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 051th</span>
+      <span class="pl-meta">139 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 069th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 069th</span>
+      <span class="pl-meta">139 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 066th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 066th</span>
+      <span class="pl-meta">136 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 055th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 055th</span>
+      <span class="pl-meta">136 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 035th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 035th</span>
+      <span class="pl-meta">133 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATS 003rd.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATS 003rd</span>
+      <span class="pl-meta">133 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 068th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 068th</span>
+      <span class="pl-meta">132 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 007th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 007th</span>
+      <span class="pl-meta">131 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 004th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 004th</span>
+      <span class="pl-meta">130 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 067th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 067th</span>
+      <span class="pl-meta">129 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 083th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 083th</span>
+      <span class="pl-meta">129 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 079th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 079th</span>
+      <span class="pl-meta">128 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 091th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 091th</span>
+      <span class="pl-meta">127 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATS 005th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATS 005th</span>
+      <span class="pl-meta">127 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 010th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 010th</span>
+      <span class="pl-meta">126 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch01 倉橋ヨエコ.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch01 倉橋ヨエコ</span>
+      <span class="pl-meta">125 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 027th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 027th</span>
+      <span class="pl-meta">123 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 094th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 094th</span>
+      <span class="pl-meta">122 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch14 AnimeSong.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch14 AnimeSong</span>
+      <span class="pl-meta">118 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATS 002nd.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATS 002nd</span>
+      <span class="pl-meta">117 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch12 O.S.T.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch12 O.S.T</span>
+      <span class="pl-meta">114 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 049th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 049th</span>
+      <span class="pl-meta">114 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 072th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 072th</span>
+      <span class="pl-meta">111 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATR 058th.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATR 058th</span>
+      <span class="pl-meta">106 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch02 Sound Horizon.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch02 Sound Horizon</span>
+      <span class="pl-meta">102 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch07 アルカラ.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch07 アルカラ</span>
+      <span class="pl-meta">92 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch13 奥村愛子.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch13 奥村愛子</span>
+      <span class="pl-meta">91 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch00 etc.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch00 etc</span>
+      <span class="pl-meta">81 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch11 中谷美紀.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch11 中谷美紀</span>
+      <span class="pl-meta">63 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/レンタル候補.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">レンタル候補</span>
+      <span class="pl-meta">55 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ATS NNN.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ATS NNN</span>
+      <span class="pl-meta">50 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch06 ジムノペディ.html">
+      <span class="dot dot-itunes"></span>
+      <span class="pl-name">ch06 ジムノペディ</span>
+      <span class="pl-meta">43 tracks · iTunes</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch TOMOE.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">ch TOMOE</span>
+      <span class="pl-meta">35 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch アニソン.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">ch アニソン</span>
+      <span class="pl-meta">8 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/ch Electro Swing.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">ch Electro Swing</span>
+      <span class="pl-meta">6 tracks · YouTube Music</span>
+    </a>
+  </li>
+  <li>
+    <a href="playlists/AAW 001st.html">
+      <span class="dot dot-ytmusic"></span>
+      <span class="pl-name">AAW 001st</span>
+      <span class="pl-meta">1 tracks · YouTube Music</span>
+    </a>
+  </li>
+  </ul>
+</div>
+
+<footer class="site-footer">
+  ☕ brewed with love · 2026<br>
+  最終更新: 2026-03-26 22:08
+</footer>
+</body>
+</html>

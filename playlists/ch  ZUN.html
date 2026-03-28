@@ -1,0 +1,3275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ch  ZUN</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #F0E6D8;
+  color: #3E2E1E;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---- ヘッダー ---- */
+.site-header {
+  text-align: center;
+  padding: 32px 16px 24px;
+  border-bottom: 1px solid #CCBB9F;
+  margin-bottom: 24px;
+}
+.site-header .label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #97836A;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.site-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #5C3D24;
+  margin-bottom: 6px;
+}
+.site-header .subtitle {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- セクションタイトル ---- */
+.section-title {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #8A7356;
+  text-transform: uppercase;
+  margin: 24px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E6D8C4;
+}
+
+/* ---- プレイリストカード（横スクロール） ---- */
+.cards-scroll {
+  overflow-x: auto;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #CCBB9F #F0E6D8;
+}
+.cards-scroll::-webkit-scrollbar { height: 4px; }
+.cards-scroll::-webkit-scrollbar-track { background: #F0E6D8; }
+.cards-scroll::-webkit-scrollbar-thumb { background: #CCBB9F; border-radius: 2px; }
+
+.pl-card {
+  flex: 0 0 160px;
+  background: #E6D8C4;
+  border: 1px solid #CCBB9F;
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-decoration: none;
+  color: #3E2E1E;
+  display: block;
+  transition: background 0.15s;
+}
+.pl-card:hover { background: #CCBB9F; }
+.pl-card .card-name {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pl-card .card-count {
+  font-size: 11px;
+  color: #97836A;
+}
+.pl-card .card-source {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.source-itunes { background: rgba(122,92,62,0.12); color: #7A5C3E; }
+.source-ytmusic { background: rgba(160,82,45,0.12); color: #A0522D; }
+.source-mixed { background: rgba(138,115,86,0.12); color: #8A7356; }
+
+/* ---- プレイリスト一覧リスト ---- */
+.pl-list { list-style: none; }
+.pl-list li {
+  border-bottom: 1px solid #E6D8C4;
+}
+.pl-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  text-decoration: none;
+  color: #3E2E1E;
+  transition: background 0.1s;
+}
+.pl-list a:hover { background: #E6D8C4; border-radius: 4px; }
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-itunes  { background: #7A5C3E; }
+.dot-ytmusic { background: #A0522D; }
+.dot-mixed   { background: #8A7356; }
+.pl-list .pl-name {
+  flex: 1;
+  font-size: 14px;
+}
+.pl-list .pl-meta {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+}
+
+/* ---- 詳細ページ：戻りリンク ---- */
+.back-link {
+  display: inline-block;
+  color: #BCAB93;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 20px 0 16px;
+  padding: 6px 0;
+}
+.back-link:hover { color: #5C3D24; }
+
+/* ---- 詳細ページ：ヘッダー ---- */
+.pl-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #CCBB9F;
+}
+.pl-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #5C3D24;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+.pl-header .pl-info {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- 曲リスト ---- */
+.track-list { list-style: none; }
+.track-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+}
+.track-list li:nth-child(odd) { background: #E6D8C4; border-radius: 4px; }
+
+.artwork {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #CCBB9F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.artwork img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: none;
+}
+.artwork img.loaded { display: block; }
+.artwork .placeholder {
+  font-size: 20px;
+  color: #8A7356;
+  pointer-events: none;
+}
+.artwork .play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.artwork:hover .play-btn { opacity: 1; }
+.artwork .play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+.track-title {
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album a {
+  color: #A0522D;
+  text-decoration: none;
+  font-size: 10px;
+  margin-left: 4px;
+}
+.track-album a:hover { text-decoration: underline; }
+
+.track-duration {
+  font-size: 12px;
+  color: #97836A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- フッター ---- */
+.site-footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 11px;
+  color: #BCAB93;
+  border-top: 1px solid #E6D8C4;
+  margin-top: 32px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a class="back-link" href="../index.html">← プレイリスト一覧</a>
+
+  <div class="pl-header">
+    <h1>ch  ZUN</h1>
+    <div class="pl-info">211 tracks · <span class="source-ytmusic" style="font-weight:700;">YouTube Music</span></div>
+  </div>
+
+  <ul class="track-list">
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=V5ErGM7vu6g" target="_blank" rel="noopener" data-videoid="V5ErGM7vu6g">
+        <img src="" alt="蓬莱伝説 - HORAININGYO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">蓬莱伝説 - HORAININGYO</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=V5ErGM7vu6g" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=fF9Bv-PPK4c" target="_blank" rel="noopener" data-videoid="fF9Bv-PPK4c">
+        <img src="" alt="二色蓮花蝶　～ Red and White - NIIRURENKACHO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">二色蓮花蝶　～ Red and White - NIIRURENKACHO</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=fF9Bv-PPK4c" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:52</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=SWhiRwB1rA8" target="_blank" rel="noopener" data-videoid="SWhiRwB1rA8">
+        <img src="" alt="桜花之恋塚　～ Japanese Flower - OKANOKOIZUKA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">桜花之恋塚　～ Japanese Flower - OKANOKOIZUKA</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=SWhiRwB1rA8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=TQ4qtwoQ990" target="_blank" rel="noopener" data-videoid="TQ4qtwoQ990">
+        <img src="" alt="明治十七年の上海アリス - MEIJIJUNANANENNOSHANHAIARISU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">明治十七年の上海アリス - MEIJIJUNANANENNOSHANHAIARISU</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=TQ4qtwoQ990" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:48</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=tJDnmsR6NTY" target="_blank" rel="noopener" data-videoid="tJDnmsR6NTY">
+        <img src="" alt="東方怪奇談 - TOHOKAIKIDAN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">東方怪奇談 - TOHOKAIKIDAN</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=tJDnmsR6NTY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=HhQ6yFp9rkY" target="_blank" rel="noopener" data-videoid="HhQ6yFp9rkY">
+        <img src="" alt="エニグマティクドール - ENIGUMATEIKUDORU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">エニグマティクドール - ENIGUMATEIKUDORU</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=HhQ6yFp9rkY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:39</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=brRUhdvSsPE" target="_blank" rel="noopener" data-videoid="brRUhdvSsPE">
+        <img src="" alt="サーカスレヴァリエ - SAKASUREBUARIE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">サーカスレヴァリエ - SAKASUREBUARIE</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=brRUhdvSsPE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=lKXEuY9XOOk" target="_blank" rel="noopener" data-videoid="lKXEuY9XOOk">
+        <img src="" alt="人形の森 - NINGYONOMORI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">人形の森 - NINGYONOMORI</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=lKXEuY9XOOk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=7allQhszbU8" target="_blank" rel="noopener" data-videoid="7allQhszbU8">
+        <img src="" alt="Witch of Love Potion - UITCHIOBURABUPOSHON" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Witch of Love Potion - UITCHIOBURABUPOSHON</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=7allQhszbU8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:26</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=D9fKZ4moP5E" target="_blank" rel="noopener" data-videoid="D9fKZ4moP5E">
+        <img src="" alt="リーインカーネイション - RIINKANEISHON" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">リーインカーネイション - RIINKANEISHON</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=D9fKZ4moP5E" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:26</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=JnQoKy0V4NY" target="_blank" rel="noopener" data-videoid="JnQoKy0V4NY">
+        <img src="" alt="U.N.オーエンは彼女なのか？ - YUENUOENHAKANOJONANOKA？" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">U.N.オーエンは彼女なのか？ - YUENUOENHAKANOJONANOKA？</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=JnQoKy0V4NY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:48</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=KSawH71DFE4" target="_blank" rel="noopener" data-videoid="KSawH71DFE4">
+        <img src="" alt="永遠の巫女 - EIENNOMIKO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">永遠の巫女 - EIENNOMIKO</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=KSawH71DFE4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=TKdKHlbnqBY" target="_blank" rel="noopener" data-videoid="TKdKHlbnqBY">
+        <img src="" alt="空飛ぶ巫女の不思議な毎日 - SORATOBUMIKONOFUSHIGINAMAINICHI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">空飛ぶ巫女の不思議な毎日 - SORATOBUMIKONOFUSHIGINAMAINICHI</div>
+      <div class="track-album">HORAININGYO <a href="https://music.youtube.com/watch?v=TKdKHlbnqBY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=HA95_sbTySw" target="_blank" rel="noopener" data-videoid="HA95_sbTySw">
+        <img src="" alt="夜のデンデラ野を逝く - YORUNODENDERANOIKU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夜のデンデラ野を逝く - YORUNODENDERANOIKU</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=HA95_sbTySw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4kGU80IaxHU" target="_blank" rel="noopener" data-videoid="4kGU80IaxHU">
+        <img src="" alt="少女秘封倶楽部 - SHOJOHIFUKURABU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">少女秘封倶楽部 - SHOJOHIFUKURABU</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=4kGU80IaxHU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=zsb4r1vkHRI" target="_blank" rel="noopener" data-videoid="zsb4r1vkHRI">
+        <img src="" alt="東方妖々夢　～ Ancient Temple - TOHOYOYOMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">東方妖々夢　～ Ancient Temple - TOHOYOYOMU</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=zsb4r1vkHRI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=cLFeAjfM-kQ" target="_blank" rel="noopener" data-videoid="cLFeAjfM-kQ">
+        <img src="" alt="古の冥界寺 - INISHIENOMEIKAIDERA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">古の冥界寺 - INISHIENOMEIKAIDERA</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=cLFeAjfM-kQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=DXL7-Y_kAec" target="_blank" rel="noopener" data-videoid="DXL7-Y_kAec">
+        <img src="" alt="幻視の夜　～ Ghostly Eyes - GENSHINOYORU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幻視の夜　～ Ghostly Eyes - GENSHINOYORU</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=DXL7-Y_kAec" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:12</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=dgE6w5UbTrs" target="_blank" rel="noopener" data-videoid="dgE6w5UbTrs">
+        <img src="" alt="魔術師メリー - MAJUTSUSHIMERI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">魔術師メリー - MAJUTSUSHIMERI</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=dgE6w5UbTrs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:13</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=TsCSlkpGrSo" target="_blank" rel="noopener" data-videoid="TsCSlkpGrSo">
+        <img src="" alt="月の妖鳥、化猫の幻 - TSUKINOYOCHO、BAKENEKONOMABOROSHI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">月の妖鳥、化猫の幻 - TSUKINOYOCHO、BAKENEKONOMABOROSHI</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=TsCSlkpGrSo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:37</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=KOnKHAK8_SA" target="_blank" rel="noopener" data-videoid="KOnKHAK8_SA">
+        <img src="" alt="過去の花　～ Fairy of Flower - KAKONOHANA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">過去の花　～ Fairy of Flower - KAKONOHANA</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=KOnKHAK8_SA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=2Uk43XYhEY0" target="_blank" rel="noopener" data-videoid="2Uk43XYhEY0">
+        <img src="" alt="魔法少女十字軍 - MAHOSHOJOJUJIGUN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">魔法少女十字軍 - MAHOSHOJOJUJIGUN</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=2Uk43XYhEY0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:43</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=_LRiSVnmHwc" target="_blank" rel="noopener" data-videoid="_LRiSVnmHwc">
+        <img src="" alt="少女幻葬　～ Necro-Fantasy - SHOJOGENSO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">少女幻葬　～ Necro-Fantasy - SHOJOGENSO</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=_LRiSVnmHwc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:48</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Q41ukc6SxxI" target="_blank" rel="noopener" data-videoid="Q41ukc6SxxI">
+        <img src="" alt="幻想の永遠祭 - GENSONOEIENSAI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幻想の永遠祭 - GENSONOEIENSAI</div>
+      <div class="track-album">RENDAINOYAKO <a href="https://music.youtube.com/watch?v=Q41ukc6SxxI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:27</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=7g7cTmpXGRo" target="_blank" rel="noopener" data-videoid="7g7cTmpXGRo">
+        <img src="" alt="童祭 ～ Innocent Treasures - WARASHIMATSURI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">童祭 ～ Innocent Treasures - WARASHIMATSURI</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=7g7cTmpXGRo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:10</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=_RMKOB6cQj0" target="_blank" rel="noopener" data-videoid="_RMKOB6cQj0">
+        <img src="" alt="華胥の夢 - KASHONOYUME" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">華胥の夢 - KASHONOYUME</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=_RMKOB6cQj0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:32</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=8b5Cju2_g-U" target="_blank" rel="noopener" data-videoid="8b5Cju2_g-U">
+        <img src="" alt="上海紅茶館　～ Chinese Tea - SHANHAIKOCHAKAN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">上海紅茶館　～ Chinese Tea - SHANHAIKOCHAKAN</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=8b5Cju2_g-U" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:18</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=nSkkTnDhoWs" target="_blank" rel="noopener" data-videoid="nSkkTnDhoWs">
+        <img src="" alt="ヴォヤージュ1969 - BUOYAJUICHIKYUROKUKYU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ヴォヤージュ1969 - BUOYAJUICHIKYUROKUKYU</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=nSkkTnDhoWs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=BlhRsump4yw" target="_blank" rel="noopener" data-videoid="BlhRsump4yw">
+        <img src="" alt="科学世紀の少年少女 - KAGAKUSEIKINOSHONENSHOJO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">科学世紀の少年少女 - KAGAKUSEIKINOSHONENSHOJO</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=BlhRsump4yw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:25</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=_6nmUJhjXXo" target="_blank" rel="noopener" data-videoid="_6nmUJhjXXo">
+        <img src="" alt="永夜の報い　～ Imperishable Night - EIYANOMUKUI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">永夜の報い　～ Imperishable Night - EIYANOMUKUI</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=_6nmUJhjXXo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:31</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=73r07QGx56M" target="_blank" rel="noopener" data-videoid="73r07QGx56M">
+        <img src="" alt="夜が降りてくる　～ Evening Star - YORUGAORITEKURU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夜が降りてくる　～ Evening Star - YORUGAORITEKURU</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=73r07QGx56M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=CKUs1vYBsJ4" target="_blank" rel="noopener" data-videoid="CKUs1vYBsJ4">
+        <img src="" alt="人形裁判　～ 人の形弄びし少女 - NINGYOSAIBAN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">人形裁判　～ 人の形弄びし少女 - NINGYOSAIBAN</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=CKUs1vYBsJ4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:56</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Q6NLViMXTrE" target="_blank" rel="noopener" data-videoid="Q6NLViMXTrE">
+        <img src="" alt="夢と現の境界 - YUMETOTSUTSUNOKYOKAI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夢と現の境界 - YUMETOTSUTSUNOKYOKAI</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=Q6NLViMXTrE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:44</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=2Jtr1J3y0RA" target="_blank" rel="noopener" data-videoid="2Jtr1J3y0RA">
+        <img src="" alt="幻想機械　～ Phantom Factory - GENSOKIKAI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幻想機械　～ Phantom Factory - GENSOKIKAI</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=2Jtr1J3y0RA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=XiPNV603pWE" target="_blank" rel="noopener" data-videoid="XiPNV603pWE">
+        <img src="" alt="幽玄の槭樹　～ Eternal Dream - YUGENNOKAEDE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幽玄の槭樹　～ Eternal Dream - YUGENNOKAEDE</div>
+      <div class="track-album">YUMETAGAEKAGAKUSEIKI <a href="https://music.youtube.com/watch?v=XiPNV603pWE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=wli5mKdHASE" target="_blank" rel="noopener" data-videoid="wli5mKdHASE">
+        <img src="" alt="ヒロシゲ36号　～ Neo Super-Express - HIROSHIGESANJUROKUGO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ヒロシゲ36号　～ Neo Super-Express - HIROSHIGESANJUROKUGO</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=wli5mKdHASE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:49</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Bi_SUeaHbAE" target="_blank" rel="noopener" data-videoid="Bi_SUeaHbAE">
+        <img src="" alt="53ミニッツの青い海 - FUIFUTEISURIMINITTSUNOAOIUMI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">53ミニッツの青い海 - FUIFUTEISURIMINITTSUNOAOIUMI</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=Bi_SUeaHbAE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:42</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=iFWMXTFHWz4" target="_blank" rel="noopener" data-videoid="iFWMXTFHWz4">
+        <img src="" alt="竹取飛翔　～ Lunatic Princess - TAKETORIHISHO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">竹取飛翔　～ Lunatic Princess - TAKETORIHISHO</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=iFWMXTFHWz4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:26</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=hSSQH0Z2Z9s" target="_blank" rel="noopener" data-videoid="hSSQH0Z2Z9s">
+        <img src="" alt="彼岸帰航　～ Riverside View - HIGANKIKO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">彼岸帰航　～ Riverside View - HIGANKIKO</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=hSSQH0Z2Z9s" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:40</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=BTQk5wTlstY" target="_blank" rel="noopener" data-videoid="BTQk5wTlstY">
+        <img src="" alt="青木ヶ原の伝説 - AOKIGAHARANODENSETSU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">青木ヶ原の伝説 - AOKIGAHARANODENSETSU</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=BTQk5wTlstY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=vKEBa1x-KkU" target="_blank" rel="noopener" data-videoid="vKEBa1x-KkU">
+        <img src="" alt="お宇佐さまの素い幡 - OSASAMANOSHIROIHATA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">お宇佐さまの素い幡 - OSASAMANOSHIROIHATA</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=vKEBa1x-KkU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:13</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=8cPcOz6vhsk" target="_blank" rel="noopener" data-videoid="8cPcOz6vhsk">
+        <img src="" alt="月まで届け不死の煙 - TSUKIMADETOTOKEFUSHINOKEMURI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">月まで届け不死の煙 - TSUKIMADETOTOKEFUSHINOKEMURI</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=8cPcOz6vhsk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:22</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4qoCUA1G-nw" target="_blank" rel="noopener" data-videoid="4qoCUA1G-nw">
+        <img src="" alt="レトロスペクティブ京都 - RETOROSUPEKUTEIBUKYOTO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">レトロスペクティブ京都 - RETOROSUPEKUTEIBUKYOTO</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=4qoCUA1G-nw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=_fEDrFOyWM0" target="_blank" rel="noopener" data-videoid="_fEDrFOyWM0">
+        <img src="" alt="ラクトガール　～ 少女密室 - RAKUTOGARU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ラクトガール　～ 少女密室 - RAKUTOGARU</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=_fEDrFOyWM0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4Cp8WpGIcbw" target="_blank" rel="noopener" data-videoid="4Cp8WpGIcbw">
+        <img src="" alt="千年幻想郷　～ History of the Moon - SENNENGENSOKYO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">千年幻想郷　～ History of the Moon - SENNENGENSOKYO</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=4Cp8WpGIcbw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:55</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=MXe584r1lcA" target="_blank" rel="noopener" data-videoid="MXe584r1lcA">
+        <img src="" alt="最も澄みわたる空と海 - MOTTOMOSUMIWATARUSORATOMI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">最も澄みわたる空と海 - MOTTOMOSUMIWATARUSORATOMI</div>
+      <div class="track-album">BOYUTOKAIDO <a href="https://music.youtube.com/watch?v=MXe584r1lcA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:47</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=re1mj1oprVs" target="_blank" rel="noopener" data-videoid="re1mj1oprVs">
+        <img src="" alt="月面ツアーへようこそ - GETSUMENTSUAHEYOKOSO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">月面ツアーへようこそ - GETSUMENTSUAHEYOKOSO</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=re1mj1oprVs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=WgXQKpKCW_s" target="_blank" rel="noopener" data-videoid="WgXQKpKCW_s">
+        <img src="" alt="天空のグリニッジ - TENKUNOGURINIJJI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">天空のグリニッジ - TENKUNOGURINIJJI</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=WgXQKpKCW_s" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:46</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ESB1iBtiYaU" target="_blank" rel="noopener" data-videoid="ESB1iBtiYaU">
+        <img src="" alt="東の国の眠らない夜 - HIGASHINOKUNINONEMURANAIYORU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">東の国の眠らない夜 - HIGASHINOKUNINONEMURANAIYORU</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=ESB1iBtiYaU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:10</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Qz5xrAxehDc" target="_blank" rel="noopener" data-videoid="Qz5xrAxehDc">
+        <img src="" alt="車椅子の未来宇宙 - KURUMAISUNOMIRAIUCHU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">車椅子の未来宇宙 - KURUMAISUNOMIRAIUCHU</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=Qz5xrAxehDc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:09</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=1X6DSbqoGfk" target="_blank" rel="noopener" data-videoid="1X6DSbqoGfk">
+        <img src="" alt="Demystify Feast - DEIMISUTEIFUAIFUISUTO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Demystify Feast - DEIMISUTEIFUAIFUISUTO</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=1X6DSbqoGfk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=2zHj_qQtvHU" target="_blank" rel="noopener" data-videoid="2zHj_qQtvHU">
+        <img src="" alt="衛星カフェテラス - EISEIKAFUETERASU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">衛星カフェテラス - EISEIKAFUETERASU</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=2zHj_qQtvHU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=_qoRhgod0-4" target="_blank" rel="noopener" data-videoid="_qoRhgod0-4">
+        <img src="" alt="G Free - JIFURI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">G Free - JIFURI</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=_qoRhgod0-4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ab6CBa_nWeo" target="_blank" rel="noopener" data-videoid="ab6CBa_nWeo">
+        <img src="" alt="大空魔術　～ Magical Astronomy - OZORAMAJUTSU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">大空魔術　～ Magical Astronomy - OZORAMAJUTSU</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=ab6CBa_nWeo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=TLGWKalWPnA" target="_blank" rel="noopener" data-videoid="TLGWKalWPnA">
+        <img src="" alt="ネクロファンタジア - NEKUROFUANTAJIA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ネクロファンタジア - NEKUROFUANTAJIA</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=TLGWKalWPnA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:48</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=NxZr3256ais" target="_blank" rel="noopener" data-videoid="NxZr3256ais">
+        <img src="" alt="向こう側の月 - MUKOGAWANOTSUKI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">向こう側の月 - MUKOGAWANOTSUKI</div>
+      <div class="track-album">OZORAMAJUTSU <a href="https://music.youtube.com/watch?v=NxZr3256ais" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:53</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ebFCnEXpOos" target="_blank" rel="noopener" data-videoid="ebFCnEXpOos">
+        <img src="" alt="MICHINOHANA　MICHINOTABI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">MICHINOHANA　MICHINOTABI</div>
+      <div class="track-album">MICHINOHANA MICHINOTABI <a href="https://music.youtube.com/watch?v=ebFCnEXpOos" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:41</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=QTIJzUFJaYw" target="_blank" rel="noopener" data-videoid="QTIJzUFJaYw">
+        <img src="" alt="MUGENNOKANE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">MUGENNOKANE</div>
+      <div class="track-album">MICHINOHANA MICHINOTABI <a href="https://music.youtube.com/watch?v=QTIJzUFJaYw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=oeK0B2X-E98" target="_blank" rel="noopener" data-videoid="oeK0B2X-E98">
+        <img src="" alt="ASHITAHARENOHI　KENOKINO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ASHITAHARENOHI　KENOKINO</div>
+      <div class="track-album">MICHINOHANA MICHINOTABI <a href="https://music.youtube.com/watch?v=oeK0B2X-E98" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:45</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=JCfLJvXeARM" target="_blank" rel="noopener" data-videoid="JCfLJvXeARM">
+        <img src="" alt="衛星トリフネ - EISEITORIFUNE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">衛星トリフネ - EISEITORIFUNE</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=JCfLJvXeARM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=hgkn738hdCw" target="_blank" rel="noopener" data-videoid="hgkn738hdCw">
+        <img src="" alt="トロヤ群の密林 - TOROYAGUNNOMITSURIN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">トロヤ群の密林 - TOROYAGUNNOMITSURIN</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=hgkn738hdCw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=7KS2J-2cBhI" target="_blank" rel="noopener" data-videoid="7KS2J-2cBhI">
+        <img src="" alt="デザイアドライブ - DEZAIADORAIBU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">デザイアドライブ - DEZAIADORAIBU</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=7KS2J-2cBhI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=T2K4xmjx5Rc" target="_blank" rel="noopener" data-videoid="T2K4xmjx5Rc">
+        <img src="" alt="フェアリー冒険譚 - FUEARIBOKENTAN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">フェアリー冒険譚 - FUEARIBOKENTAN</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=T2K4xmjx5Rc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:58</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=BA0vQbtkCf4" target="_blank" rel="noopener" data-videoid="BA0vQbtkCf4">
+        <img src="" alt="天鳥船神社 - AMENOTORIFUNEJINJA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">天鳥船神社 - AMENOTORIFUNEJINJA</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=BA0vQbtkCf4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:47</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Q6X19I7Ht7Y" target="_blank" rel="noopener" data-videoid="Q6X19I7Ht7Y">
+        <img src="" alt="夜空のユーフォーロマンス - YOZORANOYUFUOROMANSU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夜空のユーフォーロマンス - YOZORANOYUFUOROMANSU</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=Q6X19I7Ht7Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:45</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=GH_2T7cxrWs" target="_blank" rel="noopener" data-videoid="GH_2T7cxrWs">
+        <img src="" alt="ハルトマンの妖怪少女 - HARUTOMANNOYOKAISHOJO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ハルトマンの妖怪少女 - HARUTOMANNOYOKAISHOJO</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=GH_2T7cxrWs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=muhJ0JsuRyI" target="_blank" rel="noopener" data-videoid="muhJ0JsuRyI">
+        <img src="" alt="天鳥船神社の結界 - AMENOTORIFUNEJINJANOKEKKAI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">天鳥船神社の結界 - AMENOTORIFUNEJINJANOKEKKAI</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=muhJ0JsuRyI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:53</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Pl6S3qF6eY8" target="_blank" rel="noopener" data-videoid="Pl6S3qF6eY8">
+        <img src="" alt="感情の摩天楼　～ Cosmic Mind - KANJONOMATENRO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">感情の摩天楼　～ Cosmic Mind - KANJONOMATENRO</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=Pl6S3qF6eY8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">7:42</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Ucy-YIvtkNI" target="_blank" rel="noopener" data-videoid="Ucy-YIvtkNI">
+        <img src="" alt="宇宙に浮かぶ幻想郷 - UCHUNIUKABUGENSOKYO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">宇宙に浮かぶ幻想郷 - UCHUNIUKABUGENSOKYO</div>
+      <div class="track-album">TORIFUNEISEKI <a href="https://music.youtube.com/watch?v=Ucy-YIvtkNI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=BQdcxdrd5Ho" target="_blank" rel="noopener" data-videoid="BQdcxdrd5Ho">
+        <img src="" alt="緑のサナトリウム - MIDORINOSANATORIUMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">緑のサナトリウム - MIDORINOSANATORIUMU</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=BQdcxdrd5Ho" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=JOG2AMNH0KI" target="_blank" rel="noopener" data-videoid="JOG2AMNH0KI">
+        <img src="" alt="牛に引かれて善光寺参り - USHINIHIKARETEZENKOJIMAIRI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">牛に引かれて善光寺参り - USHINIHIKARETEZENKOJIMAIRI</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=JOG2AMNH0KI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4VsQddn2o7g" target="_blank" rel="noopener" data-videoid="4VsQddn2o7g">
+        <img src="" alt="ハートフェルトファンシー - HATOFUERUTOFUANSHI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ハートフェルトファンシー - HATOFUERUTOFUANSHI</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=4VsQddn2o7g" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=cpaw2FDzPXs" target="_blank" rel="noopener" data-videoid="cpaw2FDzPXs">
+        <img src="" alt="六十年目の東方裁判　～ Fate of Sixty Years - ROKUJUNEMMENOTOHOSAIBAN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">六十年目の東方裁判　～ Fate of Sixty Years - ROKUJUNEMMENOTOHOSAIBAN</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=cpaw2FDzPXs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:31</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=X1iHC_MN-sU" target="_blank" rel="noopener" data-videoid="X1iHC_MN-sU">
+        <img src="" alt="アガルタの風 - AGARUTANOKAZE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アガルタの風 - AGARUTANOKAZE</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=X1iHC_MN-sU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=vdLc04BLgv8" target="_blank" rel="noopener" data-videoid="vdLc04BLgv8">
+        <img src="" alt="イザナギオブジェクト - IZANAGIOBUJIEKUTO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">イザナギオブジェクト - IZANAGIOBUJIEKUTO</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=vdLc04BLgv8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:17</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=gs6_RdpVff8" target="_blank" rel="noopener" data-videoid="gs6_RdpVff8">
+        <img src="" alt="妖怪裏参道 - YOKAIURASANDO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">妖怪裏参道 - YOKAIURASANDO</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=gs6_RdpVff8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:28</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=-C_V9LrFTBM" target="_blank" rel="noopener" data-videoid="-C_V9LrFTBM">
+        <img src="" alt="アンノウンX　～ Unfound Adventure - ANNONEKKUSU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アンノウンX　～ Unfound Adventure - ANNONEKKUSU</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=-C_V9LrFTBM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:19</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=z2bGsWoSFHE" target="_blank" rel="noopener" data-videoid="z2bGsWoSFHE">
+        <img src="" alt="日本中の不思議を集めて - NIHONJUNOFUSHIGIOATSUMETE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">日本中の不思議を集めて - NIHONJUNOFUSHIGIOATSUMETE</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=z2bGsWoSFHE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=z47rQBDdzAM" target="_blank" rel="noopener" data-videoid="z47rQBDdzAM">
+        <img src="" alt="素敵な墓場で暮しましょ - SUTEKINAHAKABADEKURASHIMASHO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">素敵な墓場で暮しましょ - SUTEKINAHAKABADEKURASHIMASHO</div>
+      <div class="track-album">IZANAGIBUSSHITSU <a href="https://music.youtube.com/watch?v=z47rQBDdzAM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=VCXQsXRvQb4" target="_blank" rel="noopener" data-videoid="VCXQsXRvQb4">
+        <img src="" alt="他愛も無い二人の博物誌 - TAAIMONAIFUTARINOHAKUBUTSUSHI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">他愛も無い二人の博物誌 - TAAIMONAIFUTARINOHAKUBUTSUSHI</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=VCXQsXRvQb4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=1KvJp9s-OiU" target="_blank" rel="noopener" data-videoid="1KvJp9s-OiU">
+        <img src="" alt="凍り付いた永遠の都 - KORITSUITAEIENNOMIYAKO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">凍り付いた永遠の都 - KORITSUITAEIENNOMIYAKO</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=1KvJp9s-OiU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=SqDV26_dJkI" target="_blank" rel="noopener" data-videoid="SqDV26_dJkI">
+        <img src="" alt="Dr.レイテンシーの眠れなくなる瞳 - DOKUTAREITENSHINONEMURENAKUNARUHITOMI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Dr.レイテンシーの眠れなくなる瞳 - DOKUTAREITENSHINONEMURENAKUNARUHITOMI</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=SqDV26_dJkI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:56</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=rjp4fI_JG74" target="_blank" rel="noopener" data-videoid="rjp4fI_JG74">
+        <img src="" alt="KUGATSUNOPAMPUKIN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">KUGATSUNOPAMPUKIN</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=rjp4fI_JG74" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:47</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=voeWMAdJSrI" target="_blank" rel="noopener" data-videoid="voeWMAdJSrI">
+        <img src="" alt="須臾はプランクを超えて - SHUYUHAPURANKUOKOETE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">須臾はプランクを超えて - SHUYUHAPURANKUOKOETE</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=voeWMAdJSrI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:47</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=nsm16bB76AE" target="_blank" rel="noopener" data-videoid="nsm16bB76AE">
+        <img src="" alt="シュレディンガーの化猫 - SHUREDEINGANOBAKENEKO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">シュレディンガーの化猫 - SHUREDEINGANOBAKENEKO</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=nsm16bB76AE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:40</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=EgsV_FKngbI" target="_blank" rel="noopener" data-videoid="EgsV_FKngbI">
+        <img src="" alt="空中に沈む輝針城 - KYUCHUNISHIZUMUKISHINJO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">空中に沈む輝針城 - KYUCHUNISHIZUMUKISHINJO</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=EgsV_FKngbI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:05</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=3PThu8ro9bk" target="_blank" rel="noopener" data-videoid="3PThu8ro9bk">
+        <img src="" alt="KINKINOMAKUHEKI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">KINKINOMAKUHEKI</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=3PThu8ro9bk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=vLSxNajs3pw" target="_blank" rel="noopener" data-videoid="vLSxNajs3pw">
+        <img src="" alt="故郷の星が映る海 - KOKYONOHOSHIGAUTSURUMI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">故郷の星が映る海 - KOKYONOHOSHIGAUTSURUMI</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=vLSxNajs3pw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=-hS_me2_STQ" target="_blank" rel="noopener" data-videoid="-hS_me2_STQ">
+        <img src="" alt="ピュアヒューリーズ　～ 心の在処 - PYUAHYURIZU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ピュアヒューリーズ　～ 心の在処 - PYUAHYURIZU</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=-hS_me2_STQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:12</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Lg4xBqbV8Lg" target="_blank" rel="noopener" data-videoid="Lg4xBqbV8Lg">
+        <img src="" alt="永遠の三日天下 - EIENNOMIKKATENKA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">永遠の三日天下 - EIENNOMIKKATENKA</div>
+      <div class="track-album">ENSEKIHAKUBUTSUSHI <a href="https://music.youtube.com/watch?v=Lg4xBqbV8Lg" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:47</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=pnVe8N5kDbk" target="_blank" rel="noopener" data-videoid="pnVe8N5kDbk">
+        <img src="" alt="バー・オールドアダム - BA・ORUDOADAMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">バー・オールドアダム - BA・ORUDOADAMU</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=pnVe8N5kDbk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=UgzfhC2IWW8" target="_blank" rel="noopener" data-videoid="UgzfhC2IWW8">
+        <img src="" alt="ENSEKIHAKUBUTSUSHIGATSURETEKITAYAMI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ENSEKIHAKUBUTSUSHIGATSURETEKITAYAMI</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=UgzfhC2IWW8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:53</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4V66OAR52s4" target="_blank" rel="noopener" data-videoid="4V66OAR52s4">
+        <img src="" alt="リバースイデオロギー - RIBASUIDEOROGI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">リバースイデオロギー - RIBASUIDEOROGI</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=4V66OAR52s4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=wohBwafpxf0" target="_blank" rel="noopener" data-videoid="wohBwafpxf0">
+        <img src="" alt="アウトサイダーカクテル - AUTOSAIDAKAKUTERU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アウトサイダーカクテル - AUTOSAIDAKAKUTERU</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=wohBwafpxf0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=eUVExouvU48" target="_blank" rel="noopener" data-videoid="eUVExouvU48">
+        <img src="" alt="大神神話伝 - OMIWASHINWADEN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">大神神話伝 - OMIWASHINWADEN</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=eUVExouvU48" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=kZXwgPpL6yc" target="_blank" rel="noopener" data-videoid="kZXwgPpL6yc">
+        <img src="" alt="パンデモニックプラネット - PANDEMONIKKUPURANETTO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">パンデモニックプラネット - PANDEMONIKKUPURANETTO</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=kZXwgPpL6yc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=EtaRHqS6w54" target="_blank" rel="noopener" data-videoid="EtaRHqS6w54">
+        <img src="" alt="旧世界の冒険酒場 - KYUSEKAINOBOKENSAKABA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">旧世界の冒険酒場 - KYUSEKAINOBOKENSAKABA</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=EtaRHqS6w54" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=uF4qGrt6teA" target="_blank" rel="noopener" data-videoid="uF4qGrt6teA">
+        <img src="" alt="魔界地方都市エソテリア - MAKAICHIHOTOSHIESOTERIA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">魔界地方都市エソテリア - MAKAICHIHOTOSHIESOTERIA</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=uF4qGrt6teA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:17</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=aYDb0U3eCdI" target="_blank" rel="noopener" data-videoid="aYDb0U3eCdI">
+        <img src="" alt="亡失のエモーション - BOSHITSUNOEMOSHON" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">亡失のエモーション - BOSHITSUNOEMOSHON</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=aYDb0U3eCdI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:56</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=vf9xL9CDsnc" target="_blank" rel="noopener" data-videoid="vf9xL9CDsnc">
+        <img src="" alt="二日酔いの同床異夢 - FUTSUKAYOINODOSHOIMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">二日酔いの同床異夢 - FUTSUKAYOINODOSHOIMU</div>
+      <div class="track-album">KYUYAKUSAKABA <a href="https://music.youtube.com/watch?v=vf9xL9CDsnc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=EEIrE9qC1Ro" target="_blank" rel="noopener" data-videoid="EEIrE9qC1Ro">
+        <img src="" alt="七ツ石の狼、雲を取りに駆ける - The wolves of Nanatsuishi dash to seize the clouds." loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">七ツ石の狼、雲を取りに駆ける - The wolves of Nanatsuishi dash to seize the clouds.</div>
+      <div class="track-album">Rainbow Colored Septentrion <a href="https://music.youtube.com/watch?v=EEIrE9qC1Ro" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:11</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=6Ip2g-GUh2w" target="_blank" rel="noopener" data-videoid="6Ip2g-GUh2w">
+        <img src="" alt="幻想のホワイトトラベラー - Illusionary white traveler" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幻想のホワイトトラベラー - Illusionary white traveler</div>
+      <div class="track-album">Rainbow Colored Septentrion <a href="https://music.youtube.com/watch?v=6Ip2g-GUh2w" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:37</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=2L_waa-A8SI" target="_blank" rel="noopener" data-videoid="2L_waa-A8SI">
+        <img src="" alt="あの賑やかな市場は今どこに　～ Immemorial Marketeers - Where is that bustling marketplace now ~ Immemorial Marketeers" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">あの賑やかな市場は今どこに　～ Immemorial Marketeers - Where is that bustling marketplace now ~ Immemorial Marketeers</div>
+      <div class="track-album">Rainbow Colored Septentrion <a href="https://music.youtube.com/watch?v=2L_waa-A8SI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=5rKCFuV5oTU" target="_blank" rel="noopener" data-videoid="5rKCFuV5oTU">
+        <img src="" alt="幻想郷　～ Lotus Land Story - GENSOKYO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幻想郷　～ Lotus Land Story - GENSOKYO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=5rKCFuV5oTU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:48</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Q5ASdryMhi0" target="_blank" rel="noopener" data-videoid="Q5ASdryMhi0">
+        <img src="" alt="Witching Dream - UITCHINGU　DORIMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Witching Dream - UITCHINGU　DORIMU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=Q5ASdryMhi0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:26</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=VeyUOrU93h8" target="_blank" rel="noopener" data-videoid="VeyUOrU93h8">
+        <img src="" alt="Selene's light - SERENEZU　RAITO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Selene's light - SERENEZU　RAITO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=VeyUOrU93h8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:44</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=mlg43AMu19k" target="_blank" rel="noopener" data-videoid="mlg43AMu19k">
+        <img src="" alt="装飾戦　～ Decoration Battle - SOSHOKUSEN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">装飾戦　～ Decoration Battle - SOSHOKUSEN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=mlg43AMu19k" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:41</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=JruzYlRwQf4" target="_blank" rel="noopener" data-videoid="JruzYlRwQf4">
+        <img src="" alt="Break the Sabbath - BUREIKU　ZA　SABASU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Break the Sabbath - BUREIKU　ZA　SABASU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=JruzYlRwQf4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=3AOs3qa-uBc" target="_blank" rel="noopener" data-videoid="3AOs3qa-uBc">
+        <img src="" alt="紅響曲　～ Scarlet Phoneme - KOKYOKYOKU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">紅響曲　～ Scarlet Phoneme - KOKYOKYOKU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=3AOs3qa-uBc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:43</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Rp_4iwgQlrY" target="_blank" rel="noopener" data-videoid="Rp_4iwgQlrY">
+        <img src="" alt="Bad Apple!! - BADDO　APPURU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Bad Apple!! - BADDO　APPURU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=Rp_4iwgQlrY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:16</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=nXjppzSxB5M" target="_blank" rel="noopener" data-videoid="nXjppzSxB5M">
+        <img src="" alt="霊戦　～ Perdition Crisis - REISEN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">霊戦　～ Perdition Crisis - REISEN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=nXjppzSxB5M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=X8a_UoL_yxI" target="_blank" rel="noopener" data-videoid="X8a_UoL_yxI">
+        <img src="" alt="アリスマエステラ - ARISUMAESUTERA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アリスマエステラ - ARISUMAESUTERA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=X8a_UoL_yxI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:49</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=EJCixsgjkKI" target="_blank" rel="noopener" data-videoid="EJCixsgjkKI">
+        <img src="" alt="少女綺想曲　～ Capriccio - SHOJOKISOKYOKU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">少女綺想曲　～ Capriccio - SHOJOKISOKYOKU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=EJCixsgjkKI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:11</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=e3wHkA9V8Cw" target="_blank" rel="noopener" data-videoid="e3wHkA9V8Cw">
+        <img src="" alt="星の器　～ Casket of Star - HOSHINOTSUWA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">星の器　～ Casket of Star - HOSHINOTSUWA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=e3wHkA9V8Cw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:55</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=MeyPFS8FXq4" target="_blank" rel="noopener" data-videoid="MeyPFS8FXq4">
+        <img src="" alt="Lotus Love - ROTASU　RABU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Lotus Love - ROTASU　RABU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=MeyPFS8FXq4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=qCOFxuykzTM" target="_blank" rel="noopener" data-videoid="qCOFxuykzTM">
+        <img src="" alt="眠れる恐怖　～ Sleeping Terror - NEMURERUKYOFU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">眠れる恐怖　～ Sleeping Terror - NEMURERUKYOFU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=qCOFxuykzTM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=2NySIYKQEFA" target="_blank" rel="noopener" data-videoid="2NySIYKQEFA">
+        <img src="" alt="Dream Land - DORIMU　RANDO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Dream Land - DORIMU　RANDO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=2NySIYKQEFA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=xUgDfr7_tZI" target="_blank" rel="noopener" data-videoid="xUgDfr7_tZI">
+        <img src="" alt="幽夢　～ Inanimate Dream - YUMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幽夢　～ Inanimate Dream - YUMU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=xUgDfr7_tZI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=XofUQTyfsis" target="_blank" rel="noopener" data-videoid="XofUQTyfsis">
+        <img src="" alt="禁じざるをえない遊戯 - KINJIZARUOENAIYUGI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">禁じざるをえない遊戯 - KINJIZARUOENAIYUGI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=XofUQTyfsis" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:43</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=8hVP22wq3Lo" target="_blank" rel="noopener" data-videoid="8hVP22wq3Lo">
+        <img src="" alt="メイド幻想　～ Icemilk Magic - MEIDOGENSO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">メイド幻想　～ Icemilk Magic - MEIDOGENSO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=8hVP22wq3Lo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Vl_71ET935c" target="_blank" rel="noopener" data-videoid="Vl_71ET935c">
+        <img src="" alt="かわいい悪魔　～ Innocence - KAWAIIAKUMA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">かわいい悪魔　～ Innocence - KAWAIIAKUMA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=Vl_71ET935c" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:06</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=jsg1e6-C9t4" target="_blank" rel="noopener" data-videoid="jsg1e6-C9t4">
+        <img src="" alt="Days - DEIZU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Days - DEIZU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=jsg1e6-C9t4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:38</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=kEqtI7Qui3c" target="_blank" rel="noopener" data-videoid="kEqtI7Qui3c">
+        <img src="" alt="Peaceful - PISUFURU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Peaceful - PISUFURU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=kEqtI7Qui3c" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:51</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=JD8ykS_3EHo" target="_blank" rel="noopener" data-videoid="JD8ykS_3EHo">
+        <img src="" alt="Arcadian Dream - ARUKADEIAN　DORIMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Arcadian Dream - ARUKADEIAN　DORIMU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=JD8ykS_3EHo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=-T2E9nkFGI8" target="_blank" rel="noopener" data-videoid="-T2E9nkFGI8">
+        <img src="" alt="幻想の住人 - GENSONOJUNIN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幻想の住人 - GENSONOJUNIN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=-T2E9nkFGI8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:26</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=yBCsPNbRemY" target="_blank" rel="noopener" data-videoid="yBCsPNbRemY">
+        <img src="" alt="Lotus Road - ROTASU　RODO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Lotus Road - ROTASU　RODO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=yBCsPNbRemY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:53</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=xS81Ph3KX2I" target="_blank" rel="noopener" data-videoid="xS81Ph3KX2I">
+        <img src="" alt="Dreamy Pilot - DORIMI　PAIROTTO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Dreamy Pilot - DORIMI　PAIROTTO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=xS81Ph3KX2I" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=jNE-KJY778E" target="_blank" rel="noopener" data-videoid="jNE-KJY778E">
+        <img src="" alt="Incomplete Plot - INKOMPURITO　PUROTTO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Incomplete Plot - INKOMPURITO　PUROTTO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=jNE-KJY778E" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=b-5A6HMPfUA" target="_blank" rel="noopener" data-videoid="b-5A6HMPfUA">
+        <img src="" alt="Border Land - BURAZA　RANDO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Border Land - BURAZA　RANDO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=b-5A6HMPfUA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:41</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=5IrqPR7JojI" target="_blank" rel="noopener" data-videoid="5IrqPR7JojI">
+        <img src="" alt="Magic Shop of Raspberry - MAJIKKU　SHOPPU　OBU　RAZUBERI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Magic Shop of Raspberry - MAJIKKU　SHOPPU　OBU　RAZUBERI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=5IrqPR7JojI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:16</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=iSP4owju4Y4" target="_blank" rel="noopener" data-videoid="iSP4owju4Y4">
+        <img src="" alt="Crescent Dream - KURESENTO　DORIMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Crescent Dream - KURESENTO　DORIMU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=iSP4owju4Y4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:43</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ma3EUrypy4k" target="_blank" rel="noopener" data-videoid="ma3EUrypy4k">
+        <img src="" alt="装飾戦　～ Decoration Battle（未使用バージョン） - SOSHOKUSEN MISIYOU VERSION" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">装飾戦　～ Decoration Battle（未使用バージョン） - SOSHOKUSEN MISIYOU VERSION</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=ma3EUrypy4k" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=HWOwAtYdu90" target="_blank" rel="noopener" data-videoid="HWOwAtYdu90">
+        <img src="" alt="幽夢　～ Inanimate Dream（未使用バージョン） - YUMU MISIYOU VERSION" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幽夢　～ Inanimate Dream（未使用バージョン） - YUMU MISIYOU VERSION</div>
+      <div class="track-album">YOGAKUDANNOREKISHI1 <a href="https://music.youtube.com/watch?v=HWOwAtYdu90" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4yXuVSKtuaY" target="_blank" rel="noopener" data-videoid="4yXuVSKtuaY">
+        <img src="" alt="怪綺談　～ Mystic Square - KAIKIDAN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">怪綺談　～ Mystic Square - KAIKIDAN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=4yXuVSKtuaY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=HvVsLaxVqyE" target="_blank" rel="noopener" data-videoid="HvVsLaxVqyE">
+        <img src="" alt="Dream Express - DORIMU　EKUSUPURESU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Dream Express - DORIMU　EKUSUPURESU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=HvVsLaxVqyE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:11</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=cLBSmHFhOBY" target="_blank" rel="noopener" data-videoid="cLBSmHFhOBY">
+        <img src="" alt="魔法陣　～ Magic Square - MAHOJIN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">魔法陣　～ Magic Square - MAHOJIN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=cLBSmHFhOBY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:33</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=6OGOt1HSOwc" target="_blank" rel="noopener" data-videoid="6OGOt1HSOwc">
+        <img src="" alt="夢想時空 - MUSOJIKU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夢想時空 - MUSOJIKU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=6OGOt1HSOwc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:58</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=dCQzfGzYiG0" target="_blank" rel="noopener" data-videoid="dCQzfGzYiG0">
+        <img src="" alt="霊天　～ Spiritual Heaven - REITEN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">霊天　～ Spiritual Heaven - REITEN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=dCQzfGzYiG0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:59</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=95f9EQLvJKQ" target="_blank" rel="noopener" data-videoid="95f9EQLvJKQ">
+        <img src="" alt="Romantic Children - ROMANTEIKKU　CHIRUDOREN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Romantic Children - ROMANTEIKKU　CHIRUDOREN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=95f9EQLvJKQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:14</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=JEbZJODODs0" target="_blank" rel="noopener" data-videoid="JEbZJODODs0">
+        <img src="" alt="プラスチックマインド - PURASUCHIKKUMAINDO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">プラスチックマインド - PURASUCHIKKUMAINDO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=JEbZJODODs0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=M_VK_NPU56Y" target="_blank" rel="noopener" data-videoid="M_VK_NPU56Y">
+        <img src="" alt="メイプルワイズ - MEIPURUWAIZU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">メイプルワイズ - MEIPURUWAIZU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=M_VK_NPU56Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=nOGyWgcMirM" target="_blank" rel="noopener" data-videoid="nOGyWgcMirM">
+        <img src="" alt="禁断の魔法　～ Forbidden Magic - KINDANNOMAHO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">禁断の魔法　～ Forbidden Magic - KINDANNOMAHO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=nOGyWgcMirM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=X7cFUXtNeg0" target="_blank" rel="noopener" data-videoid="X7cFUXtNeg0">
+        <img src="" alt="真紅の少女　～ Crimson Dead!! - SHINKUNOSHOJO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">真紅の少女　～ Crimson Dead!! - SHINKUNOSHOJO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=X7cFUXtNeg0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=PWsulz3PB5U" target="_blank" rel="noopener" data-videoid="PWsulz3PB5U">
+        <img src="" alt="裏切りの少女　～ Judas Kiss - URAGIRINOSHOJO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">裏切りの少女　～ Judas Kiss - URAGIRINOSHOJO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=PWsulz3PB5U" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:49</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=DJUzDS4vaMA" target="_blank" rel="noopener" data-videoid="DJUzDS4vaMA">
+        <img src="" alt="the Last Judgement - ZA　RASUTO　JAJJIMENTO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">the Last Judgement - ZA　RASUTO　JAJJIMENTO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=DJUzDS4vaMA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:25</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Rquqpv-QlcQ" target="_blank" rel="noopener" data-videoid="Rquqpv-QlcQ">
+        <img src="" alt="悲しき人形　～ Doll of Misery - KANASHIKININGYO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">悲しき人形　～ Doll of Misery - KANASHIKININGYO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=Rquqpv-QlcQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=_wQcfJ7NSXM" target="_blank" rel="noopener" data-videoid="_wQcfJ7NSXM">
+        <img src="" alt="世界の果て　～ World's End - SEKAINOHATE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">世界の果て　～ World's End - SEKAINOHATE</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=_wQcfJ7NSXM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:45</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=KRBx-xQmJgc" target="_blank" rel="noopener" data-videoid="KRBx-xQmJgc">
+        <img src="" alt="神話幻想　～ Infinite Being - SHINWAGENSO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">神話幻想　～ Infinite Being - SHINWAGENSO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=KRBx-xQmJgc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=UuxLzJnRmOk" target="_blank" rel="noopener" data-videoid="UuxLzJnRmOk">
+        <img src="" alt="不思議の国のアリス - FUSHIGINOKUNINOARISU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">不思議の国のアリス - FUSHIGINOKUNINOARISU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=UuxLzJnRmOk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=rZPAUvjz2IE" target="_blank" rel="noopener" data-videoid="rZPAUvjz2IE">
+        <img src="" alt="the Grimoire of Alice - ZA　GURIMOWARU　OBU　ARISU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">the Grimoire of Alice - ZA　GURIMOWARU　OBU　ARISU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=rZPAUvjz2IE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:14</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=M4AAH9AJtMw" target="_blank" rel="noopener" data-videoid="M4AAH9AJtMw">
+        <img src="" alt="神社 - JINJA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">神社 - JINJA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=M4AAH9AJtMw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:45</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=8XEEpJHlV3I" target="_blank" rel="noopener" data-videoid="8XEEpJHlV3I">
+        <img src="" alt="Endless - ENDORESU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Endless - ENDORESU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=8XEEpJHlV3I" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4gI3-J3Hb84" target="_blank" rel="noopener" data-videoid="4gI3-J3Hb84">
+        <img src="" alt="久遠の楽園 - KUONNORAKUEN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">久遠の楽園 - KUONNORAKUEN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=4gI3-J3Hb84" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:09</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=794XWac2-wo" target="_blank" rel="noopener" data-videoid="794XWac2-wo">
+        <img src="" alt="Mystic Dream - MISUTEIKKU　DORIMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Mystic Dream - MISUTEIKKU　DORIMU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=794XWac2-wo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=HpdQBOCaq_Y" target="_blank" rel="noopener" data-videoid="HpdQBOCaq_Y">
+        <img src="" alt="魂の休らむ所 - TAMASHIINOYASURAMUBASHO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">魂の休らむ所 - TAMASHIINOYASURAMUBASHO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=HpdQBOCaq_Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=qb5NBfdDAlM" target="_blank" rel="noopener" data-videoid="qb5NBfdDAlM">
+        <img src="" alt="Peaceful Romancer - PISUFURU　ROMANSA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Peaceful Romancer - PISUFURU　ROMANSA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI2 <a href="https://music.youtube.com/watch?v=qb5NBfdDAlM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:23</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=0yByNdHOjGQ" target="_blank" rel="noopener" data-videoid="0yByNdHOjGQ">
+        <img src="" alt="東方封魔録　～ 浄土曼荼羅 - TOHOFUMAROKU JYODOMANDARA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">東方封魔録　～ 浄土曼荼羅 - TOHOFUMAROKU JYODOMANDARA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=0yByNdHOjGQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=NL_er8fdYGs" target="_blank" rel="noopener" data-videoid="NL_er8fdYGs">
+        <img src="" alt="博麗　～ Eastern Wind - HAKUREI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">博麗　～ Eastern Wind - HAKUREI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=NL_er8fdYGs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=iipspfakGjU" target="_blank" rel="noopener" data-videoid="iipspfakGjU">
+        <img src="" alt="She's in a temper!! - SHIZU　IN　A　TEMPA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">She's in a temper!! - SHIZU　IN　A　TEMPA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=iipspfakGjU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:33</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=yWmUG9Hk8bI" target="_blank" rel="noopener" data-videoid="yWmUG9Hk8bI">
+        <img src="" alt="End of Daylight - ENDO　OBU　DEIRAITO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">End of Daylight - ENDO　OBU　DEIRAITO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=yWmUG9Hk8bI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=XzyemY_tRG0" target="_blank" rel="noopener" data-videoid="XzyemY_tRG0">
+        <img src="" alt="やみのちから - YAMINOCHIKARA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">やみのちから - YAMINOCHIKARA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=XzyemY_tRG0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=53xQc-g87Ag" target="_blank" rel="noopener" data-videoid="53xQc-g87Ag">
+        <img src="" alt="幻夢界 - GEMMUKAI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幻夢界 - GEMMUKAI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=53xQc-g87Ag" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=GVeMvrvrX4g" target="_blank" rel="noopener" data-videoid="GVeMvrvrX4g">
+        <img src="" alt="死を賭して - SHIOTOSHITE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">死を賭して - SHIOTOSHITE</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=GVeMvrvrX4g" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:45</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=iP7BjP0MKhw" target="_blank" rel="noopener" data-videoid="iP7BjP0MKhw">
+        <img src="" alt="ひもろぎ、むらさきにもえ - HIMOROGI、MURASAKINIMOE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ひもろぎ、むらさきにもえ - HIMOROGI、MURASAKINIMOE</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=iP7BjP0MKhw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:05</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=nuAEw-DS0og" target="_blank" rel="noopener" data-videoid="nuAEw-DS0og">
+        <img src="" alt="恋色マジック - KOIIROMAJIKKU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">恋色マジック - KOIIROMAJIKKU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=nuAEw-DS0og" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=9UghZBnbU5w" target="_blank" rel="noopener" data-videoid="9UghZBnbU5w">
+        <img src="" alt="東方封魔録　～ 幽幻乱舞 - TOHOFUMAROKU YUGENRANBU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">東方封魔録　～ 幽幻乱舞 - TOHOFUMAROKU YUGENRANBU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=9UghZBnbU5w" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=jtckIypkUW4" target="_blank" rel="noopener" data-videoid="jtckIypkUW4">
+        <img src="" alt="Complete Darkness - KOMPURITO　DAKUNESU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Complete Darkness - KOMPURITO　DAKUNESU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=jtckIypkUW4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:18</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=j72aDr7Bm-Y" target="_blank" rel="noopener" data-videoid="j72aDr7Bm-Y">
+        <img src="" alt="エキストララブ - EKISUTORARABU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">エキストララブ - EKISUTORARABU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=j72aDr7Bm-Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:17</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=fDbmKKSMHLw" target="_blank" rel="noopener" data-videoid="fDbmKKSMHLw">
+        <img src="" alt="戦車むすめのみるゆめ - SENSHAMUSUMENOMIRUYUME" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">戦車むすめのみるゆめ - SENSHAMUSUMENOMIRUYUME</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=fDbmKKSMHLw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:05</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ZP1HFSV337Q" target="_blank" rel="noopener" data-videoid="ZP1HFSV337Q">
+        <img src="" alt="遠野の森 - TONONOMORI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">遠野の森 - TONONOMORI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=ZP1HFSV337Q" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=KMRlspFTfp0" target="_blank" rel="noopener" data-videoid="KMRlspFTfp0">
+        <img src="" alt="昔話わんだーらんど - MUKASHIBANASHIWANDARANDO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">昔話わんだーらんど - MUKASHIBANASHIWANDARANDO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=KMRlspFTfp0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=UoOEJx7x-xM" target="_blank" rel="noopener" data-videoid="UoOEJx7x-xM">
+        <img src="" alt="博麗神社境内 - HAKUREIJINJAKEIDAI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">博麗神社境内 - HAKUREIJINJAKEIDAI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=UoOEJx7x-xM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=c2aINhMVbAg" target="_blank" rel="noopener" data-videoid="c2aINhMVbAg">
+        <img src="" alt="陽落ちて - HIOCHITE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">陽落ちて - HIOCHITE</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=c2aINhMVbAg" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:55</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=gNVcxu6CkNA" target="_blank" rel="noopener" data-videoid="gNVcxu6CkNA">
+        <img src="" alt="封魔終演 - FUMASHUEN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">封魔終演 - FUMASHUEN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI3 <a href="https://music.youtube.com/watch?v=gNVcxu6CkNA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ggpQtzTPMes" target="_blank" rel="noopener" data-videoid="ggpQtzTPMes">
+        <img src="" alt="夢は時空を越えて - YUMEHAJIKUOKOETE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夢は時空を越えて - YUMEHAJIKUOKOETE</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=ggpQtzTPMes" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:42</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=CMWlGIQxVB4" target="_blank" rel="noopener" data-videoid="CMWlGIQxVB4">
+        <img src="" alt="Selection - SEREKUSHON" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Selection - SEREKUSHON</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=CMWlGIQxVB4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:29</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=mju7CL-aOZ0" target="_blank" rel="noopener" data-videoid="mju7CL-aOZ0">
+        <img src="" alt="東方妖恋談 - TOHOYORENTAN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">東方妖恋談 - TOHOYORENTAN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=mju7CL-aOZ0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=-BwF-H9ei0g" target="_blank" rel="noopener" data-videoid="-BwF-H9ei0g">
+        <img src="" alt="Reincarnation - RIINKANESHON" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Reincarnation - RIINKANESHON</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=-BwF-H9ei0g" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:28</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=RuL47Od3J7k" target="_blank" rel="noopener" data-videoid="RuL47Od3J7k">
+        <img src="" alt="Dim. Dream - DEIMU　DORIMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Dim. Dream - DEIMU　DORIMU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=RuL47Od3J7k" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:26</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=JRyRRHlb6YQ" target="_blank" rel="noopener" data-videoid="JRyRRHlb6YQ">
+        <img src="" alt="Tabula rasa　～ 空白少女 - KUHAKUSHOJO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Tabula rasa　～ 空白少女 - KUHAKUSHOJO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=JRyRRHlb6YQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:43</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=5ukrBo3Jl40" target="_blank" rel="noopener" data-videoid="5ukrBo3Jl40">
+        <img src="" alt="Maniacal Princess - MANIAKARU　PURINSESU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Maniacal Princess - MANIAKARU　PURINSESU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=5ukrBo3Jl40" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:45</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=MrpuFL59Khs" target="_blank" rel="noopener" data-videoid="MrpuFL59Khs">
+        <img src="" alt="夢消失　～ Lost Dream - YUMESHOSHITSU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夢消失　～ Lost Dream - YUMESHOSHITSU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=MrpuFL59Khs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=vlsbvzmbWMw" target="_blank" rel="noopener" data-videoid="vlsbvzmbWMw">
+        <img src="" alt="夢幻遊戯　～ Dream War - MUGENYUGI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夢幻遊戯　～ Dream War - MUGENYUGI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=vlsbvzmbWMw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:19</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=rkAVE40UBP0" target="_blank" rel="noopener" data-videoid="rkAVE40UBP0">
+        <img src="" alt="勝利デモ - SHORIDEMO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">勝利デモ - SHORIDEMO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=rkAVE40UBP0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">0:14</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=X-bgfe-sUtU" target="_blank" rel="noopener" data-videoid="X-bgfe-sUtU">
+        <img src="" alt="魔法決戦！　～ Fight it out! - MAHOKESSEN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">魔法決戦！　～ Fight it out! - MAHOKESSEN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=X-bgfe-sUtU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:32</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=MnnEcARD6oA" target="_blank" rel="noopener" data-videoid="MnnEcARD6oA">
+        <img src="" alt="非統一魔法世界論 - HITOITSUMAHOSEKAIRON" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">非統一魔法世界論 - HITOITSUMAHOSEKAIRON</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=MnnEcARD6oA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=_aX1EbUtEsg" target="_blank" rel="noopener" data-videoid="_aX1EbUtEsg">
+        <img src="" alt="Sailor of Time - SEIRA　OBU　TAIMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Sailor of Time - SEIRA　OBU　TAIMU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=_aX1EbUtEsg" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:55</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=LLzFJX3Zf-U" target="_blank" rel="noopener" data-videoid="LLzFJX3Zf-U">
+        <img src="" alt="魔法鐘愛 - MAHOSHOAI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">魔法鐘愛 - MAHOSHOAI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=LLzFJX3Zf-U" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">0:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=1njtLeY26OA" target="_blank" rel="noopener" data-videoid="1njtLeY26OA">
+        <img src="" alt="Strawberry Crisis!! - SUTOROBERI　KURAISHISU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Strawberry Crisis!! - SUTOROBERI　KURAISHISU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=1njtLeY26OA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=yeJK-FlEul8" target="_blank" rel="noopener" data-videoid="yeJK-FlEul8">
+        <img src="" alt="久遠の夢 - KUONNOYUME" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">久遠の夢 - KUONNOYUME</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=yeJK-FlEul8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:09</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=SS_cOWFauFQ" target="_blank" rel="noopener" data-videoid="SS_cOWFauFQ">
+        <img src="" alt="東方の青い空 - TOHONOAOISORA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">東方の青い空 - TOHONOAOISORA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=SS_cOWFauFQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">0:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=KNJlwqRhTh4" target="_blank" rel="noopener" data-videoid="KNJlwqRhTh4">
+        <img src="" alt="永遠の満月 - EIENNOMANGETSU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">永遠の満月 - EIENNOMANGETSU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=KNJlwqRhTh4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:49</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=GWHAeThAljc" target="_blank" rel="noopener" data-videoid="GWHAeThAljc">
+        <img src="" alt="Maple Dream... - MEIPURU　DORIMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Maple Dream... - MEIPURU　DORIMU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=GWHAeThAljc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:46</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=PNSPXq33DEE" target="_blank" rel="noopener" data-videoid="PNSPXq33DEE">
+        <img src="" alt="ゲームオーバー - GEMUOBA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ゲームオーバー - GEMUOBA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=PNSPXq33DEE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">0:07</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=AN6cX7KSAys" target="_blank" rel="noopener" data-videoid="AN6cX7KSAys">
+        <img src="" alt="霊人の休日 - REIJINNOKYUJITSU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">霊人の休日 - REIJINNOKYUJITSU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=AN6cX7KSAys" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:14</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=AxX6Dj6Pqvg" target="_blank" rel="noopener" data-videoid="AxX6Dj6Pqvg">
+        <img src="" alt="時の風 - TOKINOKAZE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">時の風 - TOKINOKAZE</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=AxX6Dj6Pqvg" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:51</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=w-wvxNnIA_U" target="_blank" rel="noopener" data-videoid="w-wvxNnIA_U">
+        <img src="" alt="スターボウドリーム - SUTABODORIMU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">スターボウドリーム - SUTABODORIMU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=w-wvxNnIA_U" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=l6mFMyTxN5o" target="_blank" rel="noopener" data-videoid="l6mFMyTxN5o">
+        <img src="" alt="Phantasmagoria - FUANTASUMAGORIA" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Phantasmagoria - FUANTASUMAGORIA</div>
+      <div class="track-album">YOGAKUDANNOREKISHI4 <a href="https://music.youtube.com/watch?v=l6mFMyTxN5o" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=nANaD8wEWaE" target="_blank" rel="noopener" data-videoid="nANaD8wEWaE">
+        <img src="" alt="A Sacred Lot - A　SEIKURIDDO　ROTTO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">A Sacred Lot - A　SEIKURIDDO　ROTTO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=nANaD8wEWaE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=vUvS5MzSbUQ" target="_blank" rel="noopener" data-videoid="vUvS5MzSbUQ">
+        <img src="" alt="The Positive and Negative - ZA　POJITEIBU　ANDO　NEGATEIBU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">The Positive and Negative - ZA　POJITEIBU　ANDO　NEGATEIBU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=vUvS5MzSbUQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:16</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Er0STbHEfak" target="_blank" rel="noopener" data-videoid="Er0STbHEfak">
+        <img src="" alt="Highly Responsive to Prayers - HAIRI　RESUPONSHIBU　TO　PUREIYAZU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Highly Responsive to Prayers - HAIRI　RESUPONSHIBU　TO　PUREIYAZU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=Er0STbHEfak" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:27</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=vDcD89Monkw" target="_blank" rel="noopener" data-videoid="vDcD89Monkw">
+        <img src="" alt="天使伝説 - TENSHIDENSETSU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">天使伝説 - TENSHIDENSETSU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=vDcD89Monkw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:26</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ib6q931TPxw" target="_blank" rel="noopener" data-videoid="ib6q931TPxw">
+        <img src="" alt="Oriental Magician - ORIENTARU　MAJISHAN" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Oriental Magician - ORIENTARU　MAJISHAN</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=ib6q931TPxw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:55</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=MqupQTO7M-w" target="_blank" rel="noopener" data-videoid="MqupQTO7M-w">
+        <img src="" alt="破邪の小太刀 - HAJANOKODACHI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">破邪の小太刀 - HAJANOKODACHI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=MqupQTO7M-w" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:27</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=RyJKLSb5ig0" target="_blank" rel="noopener" data-videoid="RyJKLSb5ig0">
+        <img src="" alt="魔鏡 - MAKYO" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">魔鏡 - MAKYO</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=RyJKLSb5ig0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=MS92JXjkmg0" target="_blank" rel="noopener" data-videoid="MS92JXjkmg0">
+        <img src="" alt="the Legend of KAGE - ZA　REJIENDO　OBU　KAGE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">the Legend of KAGE - ZA　REJIENDO　OBU　KAGE</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=MS92JXjkmg0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=OWSg2XERkqc" target="_blank" rel="noopener" data-videoid="OWSg2XERkqc">
+        <img src="" alt="いざ、倒れ逝くその時まで - IZA、TAOREIKUSONOTOKIMADE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">いざ、倒れ逝くその時まで - IZA、TAOREIKUSONOTOKIMADE</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=OWSg2XERkqc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:05</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ruuGw4JNraU" target="_blank" rel="noopener" data-videoid="ruuGw4JNraU">
+        <img src="" alt="Civilization of Magic - SHIBUIRAIZESHON　OBU　MAJIKKU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Civilization of Magic - SHIBUIRAIZESHON　OBU　MAJIKKU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=ruuGw4JNraU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:18</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=6f_xyn-3C-g" target="_blank" rel="noopener" data-videoid="6f_xyn-3C-g">
+        <img src="" alt="星幽天使 - SEIYUTENSHI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">星幽天使 - SEIYUTENSHI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=6f_xyn-3C-g" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:45</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=khrAcUEH4BA" target="_blank" rel="noopener" data-videoid="khrAcUEH4BA">
+        <img src="" alt="アイリス - AIRISU" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アイリス - AIRISU</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=khrAcUEH4BA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:00</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=r-r75wGJ0w8" target="_blank" rel="noopener" data-videoid="r-r75wGJ0w8">
+        <img src="" alt="テーマ・オブ・イースタンストーリー - TEMA・OBU・ISUTANSUTORI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">テーマ・オブ・イースタンストーリー - TEMA・OBU・ISUTANSUTORI</div>
+      <div class="track-album">YOGAKUDANNOREKISHI5 <a href="https://music.youtube.com/watch?v=r-r75wGJ0w8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:02</div>
+  </li>
+  </ul>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var artworks = document.querySelectorAll('.artwork[data-videoid]');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var vid = el.getAttribute('data-videoid');
+      if (!vid) return;
+      var img = el.querySelector('img');
+      var ph  = el.querySelector('.placeholder');
+      if (!img) return;
+      img.onload = function() {
+        img.classList.add('loaded');
+        if (ph) ph.style.display = 'none';
+      };
+      img.onerror = function() { /* プレースホルダのまま */ };
+      img.src = 'https://img.youtube.com/vi/' + vid + '/mqdefault.jpg';
+      observer.unobserve(el);
+    });
+  }, { rootMargin: '200px' });
+  artworks.forEach(function(el) { observer.observe(el); });
+});
+</script>
+
+
+<footer class="site-footer">
+  ☕ brewed with love · 2026<br>
+  最終更新: 2026-03-26 22:08
+</footer>
+</body>
+</html>

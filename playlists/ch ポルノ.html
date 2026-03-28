@@ -1,0 +1,3681 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ch ポルノ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #F0E6D8;
+  color: #3E2E1E;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---- ヘッダー ---- */
+.site-header {
+  text-align: center;
+  padding: 32px 16px 24px;
+  border-bottom: 1px solid #CCBB9F;
+  margin-bottom: 24px;
+}
+.site-header .label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #97836A;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.site-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #5C3D24;
+  margin-bottom: 6px;
+}
+.site-header .subtitle {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- セクションタイトル ---- */
+.section-title {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #8A7356;
+  text-transform: uppercase;
+  margin: 24px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E6D8C4;
+}
+
+/* ---- プレイリストカード（横スクロール） ---- */
+.cards-scroll {
+  overflow-x: auto;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #CCBB9F #F0E6D8;
+}
+.cards-scroll::-webkit-scrollbar { height: 4px; }
+.cards-scroll::-webkit-scrollbar-track { background: #F0E6D8; }
+.cards-scroll::-webkit-scrollbar-thumb { background: #CCBB9F; border-radius: 2px; }
+
+.pl-card {
+  flex: 0 0 160px;
+  background: #E6D8C4;
+  border: 1px solid #CCBB9F;
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-decoration: none;
+  color: #3E2E1E;
+  display: block;
+  transition: background 0.15s;
+}
+.pl-card:hover { background: #CCBB9F; }
+.pl-card .card-name {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pl-card .card-count {
+  font-size: 11px;
+  color: #97836A;
+}
+.pl-card .card-source {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.source-itunes { background: rgba(122,92,62,0.12); color: #7A5C3E; }
+.source-ytmusic { background: rgba(160,82,45,0.12); color: #A0522D; }
+.source-mixed { background: rgba(138,115,86,0.12); color: #8A7356; }
+
+/* ---- プレイリスト一覧リスト ---- */
+.pl-list { list-style: none; }
+.pl-list li {
+  border-bottom: 1px solid #E6D8C4;
+}
+.pl-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  text-decoration: none;
+  color: #3E2E1E;
+  transition: background 0.1s;
+}
+.pl-list a:hover { background: #E6D8C4; border-radius: 4px; }
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-itunes  { background: #7A5C3E; }
+.dot-ytmusic { background: #A0522D; }
+.dot-mixed   { background: #8A7356; }
+.pl-list .pl-name {
+  flex: 1;
+  font-size: 14px;
+}
+.pl-list .pl-meta {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+}
+
+/* ---- 詳細ページ：戻りリンク ---- */
+.back-link {
+  display: inline-block;
+  color: #BCAB93;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 20px 0 16px;
+  padding: 6px 0;
+}
+.back-link:hover { color: #5C3D24; }
+
+/* ---- 詳細ページ：ヘッダー ---- */
+.pl-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #CCBB9F;
+}
+.pl-header h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #5C3D24;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+.pl-header .pl-info {
+  font-size: 12px;
+  color: #97836A;
+}
+
+/* ---- 曲リスト ---- */
+.track-list { list-style: none; }
+.track-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+}
+.track-list li:nth-child(odd) { background: #E6D8C4; border-radius: 4px; }
+
+.artwork {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #CCBB9F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.artwork img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: none;
+}
+.artwork img.loaded { display: block; }
+.artwork .placeholder {
+  font-size: 20px;
+  color: #8A7356;
+  pointer-events: none;
+}
+.artwork .play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.artwork:hover .play-btn { opacity: 1; }
+.artwork .play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+.track-title {
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album {
+  font-size: 11px;
+  color: #97836A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-album a {
+  color: #A0522D;
+  text-decoration: none;
+  font-size: 10px;
+  margin-left: 4px;
+}
+.track-album a:hover { text-decoration: underline; }
+
+.track-duration {
+  font-size: 12px;
+  color: #97836A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- フッター ---- */
+.site-footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 11px;
+  color: #BCAB93;
+  border-top: 1px solid #E6D8C4;
+  margin-top: 32px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a class="back-link" href="../index.html">← プレイリスト一覧</a>
+
+  <div class="pl-header">
+    <h1>ch ポルノ</h1>
+    <div class="pl-info">240 tracks · <span class="source-ytmusic" style="font-weight:700;">YouTube Music</span></div>
+  </div>
+
+  <ul class="track-list">
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Ywx9Lq0koHs" target="_blank" rel="noopener" data-videoid="Ywx9Lq0koHs">
+        <img src="" alt="The Day" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">The Day</div>
+      <div class="track-album">The Day <a href="https://music.youtube.com/watch?v=Ywx9Lq0koHs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Mo9aWktyMrc" target="_blank" rel="noopener" data-videoid="Mo9aWktyMrc">
+        <img src="" alt="ネオメロドラマティック - Neomelodramatic" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ネオメロドラマティック - Neomelodramatic</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=Mo9aWktyMrc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=RzGW3dWiCZU" target="_blank" rel="noopener" data-videoid="RzGW3dWiCZU">
+        <img src="" alt="Jazz up" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Jazz up</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=RzGW3dWiCZU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=14XXTNZQ9qk" target="_blank" rel="noopener" data-videoid="14XXTNZQ9qk">
+        <img src="" alt="Century Lovers" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Century Lovers</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=14XXTNZQ9qk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=26dZJduSpzM" target="_blank" rel="noopener" data-videoid="26dZJduSpzM">
+        <img src="" alt="ヒトリノ夜 - Lonely Night" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ヒトリノ夜 - Lonely Night</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=26dZJduSpzM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=uUawE4_Stl4" target="_blank" rel="noopener" data-videoid="uUawE4_Stl4">
+        <img src="" alt="ライオン - Lion" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ライオン - Lion</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=uUawE4_Stl4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:51</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=l0gCVCzqXUM" target="_blank" rel="noopener" data-videoid="l0gCVCzqXUM">
+        <img src="" alt="憂色〜Love is you〜 - Yuushoku Love Is You" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">憂色〜Love is you〜 - Yuushoku Love Is You</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=l0gCVCzqXUM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:08</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=y1IJlhp7UTM" target="_blank" rel="noopener" data-videoid="y1IJlhp7UTM">
+        <img src="" alt="Heart Beat" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Heart Beat</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=y1IJlhp7UTM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:40</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=CLws2uZth2A" target="_blank" rel="noopener" data-videoid="CLws2uZth2A">
+        <img src="" alt="マシンガントーク - Machine Gun Talk" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">マシンガントーク - Machine Gun Talk</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=CLws2uZth2A" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=VQex3lHXt5A" target="_blank" rel="noopener" data-videoid="VQex3lHXt5A">
+        <img src="" alt="デッサン#1 - Dessin #1" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">デッサン#1 - Dessin #1</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=VQex3lHXt5A" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:56</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=qlq3RpZ2ZFw" target="_blank" rel="noopener" data-videoid="qlq3RpZ2ZFw">
+        <img src="" alt="アポロ (New Apollo Project Version) - Apollo (New Apollo Project Version)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アポロ (New Apollo Project Version) - Apollo (New Apollo Project Version)</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=qlq3RpZ2ZFw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=kvRzxWGiPww" target="_blank" rel="noopener" data-videoid="kvRzxWGiPww">
+        <img src="" alt="ラビュー・ラビュー - Love You Love You" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ラビュー・ラビュー - Love You Love You</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=kvRzxWGiPww" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:33</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=IpmfBeYPrkU" target="_blank" rel="noopener" data-videoid="IpmfBeYPrkU">
+        <img src="" alt="ジレンマ (How To Play &quot;didgeridoo&quot; Version) - Dilemma (How to Play Didgeridoo Version)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ジレンマ (How To Play &quot;didgeridoo&quot; Version) - Dilemma (How to Play Didgeridoo Version)</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=IpmfBeYPrkU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:20</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=i91-Hr6PdrE" target="_blank" rel="noopener" data-videoid="i91-Hr6PdrE">
+        <img src="" alt="リビドー - Libido" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">リビドー - Libido</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=i91-Hr6PdrE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:33</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=9zQyKMogS2Q" target="_blank" rel="noopener" data-videoid="9zQyKMogS2Q">
+        <img src="" alt="ロマンチスト・エゴイスト - Romantist Egoist" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ロマンチスト・エゴイスト - Romantist Egoist</div>
+      <div class="track-album">Romantist Egoist <a href="https://music.youtube.com/watch?v=9zQyKMogS2Q" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:19</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=_SO_Jf822y4" target="_blank" rel="noopener" data-videoid="_SO_Jf822y4">
+        <img src="" alt="Innervisions" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Innervisions</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=_SO_Jf822y4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=nzfxXue4Sqo" target="_blank" rel="noopener" data-videoid="nzfxXue4Sqo">
+        <img src="" alt="グァバジュース - Guava Juice" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">グァバジュース - Guava Juice</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=nzfxXue4Sqo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:22</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=hUeQikvAr1o" target="_blank" rel="noopener" data-videoid="hUeQikvAr1o">
+        <img src="" alt="サウダージ “D”tour style - Saudade &quot;D&quot; Tour Style" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">サウダージ “D”tour style - Saudade &quot;D&quot; Tour Style</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=hUeQikvAr1o" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:27</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=aZWJo26gxDE" target="_blank" rel="noopener" data-videoid="aZWJo26gxDE">
+        <img src="" alt="愛なき･･･ - Ainaki..." loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">愛なき･･･ - Ainaki...</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=aZWJo26gxDE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:18</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=77wNpXq0ayM" target="_blank" rel="noopener" data-videoid="77wNpXq0ayM">
+        <img src="" alt="オレ、天使 - Ore, Tenshi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">オレ、天使 - Ore, Tenshi</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=77wNpXq0ayM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:58</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=j1UCxKWGbws" target="_blank" rel="noopener" data-videoid="j1UCxKWGbws">
+        <img src="" alt="サボテン - Saboten" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">サボテン - Saboten</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=j1UCxKWGbws" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:55</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=1KQp4SvTWeU" target="_blank" rel="noopener" data-videoid="1KQp4SvTWeU">
+        <img src="" alt="Name is man  〜君の味方〜 - Name Is Man - Kimimo Mikata" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Name is man  〜君の味方〜 - Name Is Man - Kimimo Mikata</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=1KQp4SvTWeU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:59</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=VCFweLV9qbA" target="_blank" rel="noopener" data-videoid="VCFweLV9qbA">
+        <img src="" alt="デッサン#2　春光 - Dessin#2 Shunkou" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">デッサン#2　春光 - Dessin#2 Shunkou</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=VCFweLV9qbA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=gL6s1YOaeMU" target="_blank" rel="noopener" data-videoid="gL6s1YOaeMU">
+        <img src="" alt="ミュージック・アワー  Ver.164 - Music Hour Ver.164" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ミュージック・アワー  Ver.164 - Music Hour Ver.164</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=gL6s1YOaeMU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:40</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=RLNxI2xGTxk" target="_blank" rel="noopener" data-videoid="RLNxI2xGTxk">
+        <img src="" alt="空想科学少年 - Kuusou Kagaku Shounen" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">空想科学少年 - Kuusou Kagaku Shounen</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=RLNxI2xGTxk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:59</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Toa92KDUsb8" target="_blank" rel="noopener" data-videoid="Toa92KDUsb8">
+        <img src="" alt="Report 21" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Report 21</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=Toa92KDUsb8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:44</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=pcCu3NrtbDg" target="_blank" rel="noopener" data-videoid="pcCu3NrtbDg">
+        <img src="" alt="夜明けまえには - Yoakemae Niwa" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夜明けまえには - Yoakemae Niwa</div>
+      <div class="track-album">foo? <a href="https://music.youtube.com/watch?v=pcCu3NrtbDg" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:40</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=elpcSnl-wS4" target="_blank" rel="noopener" data-videoid="elpcSnl-wS4">
+        <img src="" alt="敵はどこだ？ - Teki Ha Dokoda?" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">敵はどこだ？ - Teki Ha Dokoda?</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=elpcSnl-wS4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:51</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=y4TvSMKA6kk" target="_blank" rel="noopener" data-videoid="y4TvSMKA6kk">
+        <img src="" alt="ラスト　オブ　ヒーロー - Last of Hero" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ラスト　オブ　ヒーロー - Last of Hero</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=y4TvSMKA6kk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=H4puOwY6nwA" target="_blank" rel="noopener" data-videoid="H4puOwY6nwA">
+        <img src="" alt="アゲハ蝶 (Red Mix) - Agehachou (Red Mix)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アゲハ蝶 (Red Mix) - Agehachou (Red Mix)</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=H4puOwY6nwA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:42</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=VUgpMeh-0Go" target="_blank" rel="noopener" data-videoid="VUgpMeh-0Go">
+        <img src="" alt="ハート - Heart" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ハート - Heart</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=VUgpMeh-0Go" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:52</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=GemZ1s3BVsQ" target="_blank" rel="noopener" data-videoid="GemZ1s3BVsQ">
+        <img src="" alt="Aokage" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Aokage</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=GemZ1s3BVsQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:58</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=x-ZgTWlm1HE" target="_blank" rel="noopener" data-videoid="x-ZgTWlm1HE">
+        <img src="" alt="クリスチーナ - Christina" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">クリスチーナ - Christina</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=x-ZgTWlm1HE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:45</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=CyxV5kAgdaM" target="_blank" rel="noopener" data-videoid="CyxV5kAgdaM">
+        <img src="" alt="n.t." loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">n.t.</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=CyxV5kAgdaM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=FCYCkphpC4M" target="_blank" rel="noopener" data-videoid="FCYCkphpC4M">
+        <img src="" alt="ヴォイス - Voice" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ヴォイス - Voice</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=FCYCkphpC4M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:41</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=6Qplkb1AXCQ" target="_blank" rel="noopener" data-videoid="6Qplkb1AXCQ">
+        <img src="" alt="パレット - Palette" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">パレット - Palette</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=6Qplkb1AXCQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=q9p9sWOL9a4" target="_blank" rel="noopener" data-videoid="q9p9sWOL9a4">
+        <img src="" alt="幸せについて本気出して考えてみた (アルバムバージョン) - Shiawasenitsuite Honkidashite Kangaetemita (Kumowomo Tsukamu Tami Version)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幸せについて本気出して考えてみた (アルバムバージョン) - Shiawasenitsuite Honkidashite Kangaetemita (Kumowomo Tsukamu Tami Version)</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=q9p9sWOL9a4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:51</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=RR_3keM8ulI" target="_blank" rel="noopener" data-videoid="RR_3keM8ulI">
+        <img src="" alt="ニセ彼女 - Nise Kanojo" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ニセ彼女 - Nise Kanojo</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=RR_3keM8ulI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:55</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=BISqyCZqjMY" target="_blank" rel="noopener" data-videoid="BISqyCZqjMY">
+        <img src="" alt="ビタースイート - Bitter Sweet" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ビタースイート - Bitter Sweet</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=BISqyCZqjMY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=C4VqY3rYMK8" target="_blank" rel="noopener" data-videoid="C4VqY3rYMK8">
+        <img src="" alt="夜はお静かに - Yoru Ha Oshizukani" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夜はお静かに - Yoru Ha Oshizukani</div>
+      <div class="track-album">Kumo Wo Motsukamu Tami <a href="https://music.youtube.com/watch?v=C4VqY3rYMK8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:39</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=E0YQJmzSRSE" target="_blank" rel="noopener" data-videoid="E0YQJmzSRSE">
+        <img src="" alt="Club Underworld" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Club Underworld</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=E0YQJmzSRSE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:41</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=VkZFxifFsrs" target="_blank" rel="noopener" data-videoid="VkZFxifFsrs">
+        <img src="" alt="惑星キミ - Wakusei Kimi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">惑星キミ - Wakusei Kimi</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=VkZFxifFsrs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:58</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=-7NAahKK7-0" target="_blank" rel="noopener" data-videoid="-7NAahKK7-0">
+        <img src="" alt="元素L - Element L" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">元素L - Element L</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=-7NAahKK7-0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:49</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=hz4O4vaPiYY" target="_blank" rel="noopener" data-videoid="hz4O4vaPiYY">
+        <img src="" alt="Mugen" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Mugen</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=hz4O4vaPiYY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=N2PMiyHLc54" target="_blank" rel="noopener" data-videoid="N2PMiyHLc54">
+        <img src="" alt="デッサン＃3 - Dessin#3" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">デッサン＃3 - Dessin#3</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=N2PMiyHLc54" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=kAueVIfl-_E" target="_blank" rel="noopener" data-videoid="kAueVIfl-_E">
+        <img src="" alt="ヴィンテージ - Vintage" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ヴィンテージ - Vintage</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=kAueVIfl-_E" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:41</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=seqF5NENvXk" target="_blank" rel="noopener" data-videoid="seqF5NENvXk">
+        <img src="" alt="ワールド☆サタデーグラフティ（★★★） - World Saturday Graffitti" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ワールド☆サタデーグラフティ（★★★） - World Saturday Graffitti</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=seqF5NENvXk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=fWk0G3Z35bE" target="_blank" rel="noopener" data-videoid="fWk0G3Z35bE">
+        <img src="" alt="素晴らしき人生かな？ - Subarashiki Jinsei Kana?" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">素晴らしき人生かな？ - Subarashiki Jinsei Kana?</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=fWk0G3Z35bE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:47</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=nwuYSabLwdU" target="_blank" rel="noopener" data-videoid="nwuYSabLwdU">
+        <img src="" alt="朱いオレンジ - Akai Orange" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">朱いオレンジ - Akai Orange</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=nwuYSabLwdU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:56</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=xn0zG9BKfD0" target="_blank" rel="noopener" data-videoid="xn0zG9BKfD0">
+        <img src="" alt="Go Steady Go!" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Go Steady Go!</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=xn0zG9BKfD0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:27</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=kdSBPVOSJvE" target="_blank" rel="noopener" data-videoid="kdSBPVOSJvE">
+        <img src="" alt="カルマの坂 - Karma No Saka" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">カルマの坂 - Karma No Saka</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=kdSBPVOSJvE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:15</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Va8LbeWOsI4" target="_blank" rel="noopener" data-videoid="Va8LbeWOsI4">
+        <img src="" alt="Didgedilli" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Didgedilli</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=Va8LbeWOsI4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:05</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=9nkFJ6KF39M" target="_blank" rel="noopener" data-videoid="9nkFJ6KF39M">
+        <img src="" alt="渦 (Helix Track) - Uzu (Helix Track)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">渦 (Helix Track) - Uzu (Helix Track)</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=9nkFJ6KF39M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:51</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=9whKTGPnA6M" target="_blank" rel="noopener" data-videoid="9whKTGPnA6M">
+        <img src="" alt="くちびるにうた - Kuchibiru Ni Uta" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">くちびるにうた - Kuchibiru Ni Uta</div>
+      <div class="track-album">WORLDILLIA <a href="https://music.youtube.com/watch?v=9whKTGPnA6M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=z5DfCJC2S1U" target="_blank" rel="noopener" data-videoid="z5DfCJC2S1U">
+        <img src="" alt="ミュージック・アワー - Music Hour" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ミュージック・アワー - Music Hour</div>
+      <div class="track-album">PORNO GRAFFITTI BEST RED'S <a href="https://music.youtube.com/watch?v=z5DfCJC2S1U" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=g7rznO8vh6c" target="_blank" rel="noopener" data-videoid="g7rznO8vh6c">
+        <img src="" alt="愛が呼ぶほうへ - Ai Ga Yobu Hou E" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">愛が呼ぶほうへ - Ai Ga Yobu Hou E</div>
+      <div class="track-album">PORNO GRAFFITTI BEST RED'S <a href="https://music.youtube.com/watch?v=g7rznO8vh6c" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:20</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=l0dmZd9CPlo" target="_blank" rel="noopener" data-videoid="l0dmZd9CPlo">
+        <img src="" alt="サウダージ - Saudade" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">サウダージ - Saudade</div>
+      <div class="track-album">PORNO GRAFFITTI BEST RED'S <a href="https://music.youtube.com/watch?v=l0dmZd9CPlo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:22</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=-0W4WhWBQ4A" target="_blank" rel="noopener" data-videoid="-0W4WhWBQ4A">
+        <img src="" alt="ラック - Lack" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ラック - Lack</div>
+      <div class="track-album">PORNO GRAFFITTI BEST RED'S <a href="https://music.youtube.com/watch?v=-0W4WhWBQ4A" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:48</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=omDgtKCtS3Y" target="_blank" rel="noopener" data-videoid="omDgtKCtS3Y">
+        <img src="" alt="幸せについて本気出して考えてみた - Shiawase Ni Tsuite Honki Dashite Kangaete Mita" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">幸せについて本気出して考えてみた - Shiawase Ni Tsuite Honki Dashite Kangaete Mita</div>
+      <div class="track-album">PORNO GRAFFITTI BEST RED'S <a href="https://music.youtube.com/watch?v=omDgtKCtS3Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:44</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=SooqJJ6TayU" target="_blank" rel="noopener" data-videoid="SooqJJ6TayU">
+        <img src="" alt="狼 - Ookami" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">狼 - Ookami</div>
+      <div class="track-album">PORNO GRAFFITTI BEST RED'S <a href="https://music.youtube.com/watch?v=SooqJJ6TayU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=IAc9L72x_0M" target="_blank" rel="noopener" data-videoid="IAc9L72x_0M">
+        <img src="" alt="ジレンマ - Dilemma" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ジレンマ - Dilemma</div>
+      <div class="track-album">PORNO GRAFFITTI BEST RED'S <a href="https://music.youtube.com/watch?v=IAc9L72x_0M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:53</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=FPLjf8Rt2CY" target="_blank" rel="noopener" data-videoid="FPLjf8Rt2CY">
+        <img src="" alt="フィルムズ - Films" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">フィルムズ - Films</div>
+      <div class="track-album">PORNO GRAFFITTI BEST RED'S <a href="https://music.youtube.com/watch?v=FPLjf8Rt2CY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=zux9l6OsiM0" target="_blank" rel="noopener" data-videoid="zux9l6OsiM0">
+        <img src="" alt="アポロ - Apollo" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アポロ - Apollo</div>
+      <div class="track-album">PORNO GRAFFITTI BEST BLUE'S <a href="https://music.youtube.com/watch?v=zux9l6OsiM0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:20</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=J38auJjbEKc" target="_blank" rel="noopener" data-videoid="J38auJjbEKc">
+        <img src="" alt="アゲハ蝶 - Agehachou" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アゲハ蝶 - Agehachou</div>
+      <div class="track-album">PORNO GRAFFITTI BEST BLUE'S <a href="https://music.youtube.com/watch?v=J38auJjbEKc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:41</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=r7xx8h6CJgQ" target="_blank" rel="noopener" data-videoid="r7xx8h6CJgQ">
+        <img src="" alt="音のない森 - Oto No Nai Mori" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">音のない森 - Oto No Nai Mori</div>
+      <div class="track-album">PORNO GRAFFITTI BEST BLUE'S <a href="https://music.youtube.com/watch?v=r7xx8h6CJgQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=3b7-RICH7mE" target="_blank" rel="noopener" data-videoid="3b7-RICH7mE">
+        <img src="" alt="渦 - Uzu" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">渦 - Uzu</div>
+      <div class="track-album">PORNO GRAFFITTI BEST BLUE'S <a href="https://music.youtube.com/watch?v=3b7-RICH7mE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:49</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Klq9skhwHBU" target="_blank" rel="noopener" data-videoid="Klq9skhwHBU">
+        <img src="" alt="メリッサ - Melissa" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">メリッサ - Melissa</div>
+      <div class="track-album">PORNO GRAFFITTI BEST BLUE'S <a href="https://music.youtube.com/watch?v=Klq9skhwHBU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=-vsrpxgYycY" target="_blank" rel="noopener" data-videoid="-vsrpxgYycY">
+        <img src="" alt="まほろば○△ - Mahoroba Maruyama" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">まほろば○△ - Mahoroba Maruyama</div>
+      <div class="track-album">PORNO GRAFFITTI BEST BLUE'S <a href="https://music.youtube.com/watch?v=-vsrpxgYycY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=sZpOe8u1O2Y" target="_blank" rel="noopener" data-videoid="sZpOe8u1O2Y">
+        <img src="" alt="ハネウマライダー - Haneuma Rider" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ハネウマライダー - Haneuma Rider</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=sZpOe8u1O2Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:49</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=aVyYejw2DRU" target="_blank" rel="noopener" data-videoid="aVyYejw2DRU">
+        <img src="" alt="ギフト - Gift" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ギフト - Gift</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=aVyYejw2DRU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:39</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=WEnU-tg8ddw" target="_blank" rel="noopener" data-videoid="WEnU-tg8ddw">
+        <img src="" alt="ライン - Line" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ライン - Line</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=WEnU-tg8ddw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=over4j9dl-s" target="_blank" rel="noopener" data-videoid="over4j9dl-s">
+        <img src="" alt="黄昏ロマンス - Tasogare Romance" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">黄昏ロマンス - Tasogare Romance</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=over4j9dl-s" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4KPPeFx_fM4" target="_blank" rel="noopener" data-videoid="4KPPeFx_fM4">
+        <img src="" alt="NaNaNaサマーガール - NaNaNa Summer Girl" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">NaNaNaサマーガール - NaNaNa Summer Girl</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=4KPPeFx_fM4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=rbkpfZseDy4" target="_blank" rel="noopener" data-videoid="rbkpfZseDy4">
+        <img src="" alt="東京ランドスケープ - Tokyo Landscape" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">東京ランドスケープ - Tokyo Landscape</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=rbkpfZseDy4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:06</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=1I8WKwF8rfA" target="_blank" rel="noopener" data-videoid="1I8WKwF8rfA">
+        <img src="" alt="Please Say Yes, Yes, Yes" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Please Say Yes, Yes, Yes</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=1I8WKwF8rfA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:56</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=EaS1SfJ_ZM0" target="_blank" rel="noopener" data-videoid="EaS1SfJ_ZM0">
+        <img src="" alt="Winding Road" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Winding Road</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=EaS1SfJ_ZM0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Qjttuh0iRGQ" target="_blank" rel="noopener" data-videoid="Qjttuh0iRGQ">
+        <img src="" alt="あなたがここにいたら - Anata Ga Koko Ni Itara" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">あなたがここにいたら - Anata Ga Koko Ni Itara</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=Qjttuh0iRGQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=2pUNWt6QrAg" target="_blank" rel="noopener" data-videoid="2pUNWt6QrAg">
+        <img src="" alt="We Love Us" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">We Love Us</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=2pUNWt6QrAg" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:37</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=VIcYHEje48M" target="_blank" rel="noopener" data-videoid="VIcYHEje48M">
+        <img src="" alt="そらいろ - Sora-Iro" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">そらいろ - Sora-Iro</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=VIcYHEje48M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:40</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=7Oh8TkYwJ8s" target="_blank" rel="noopener" data-videoid="7Oh8TkYwJ8s">
+        <img src="" alt="A New Day" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">A New Day</div>
+      <div class="track-album">Porno Graffitti Best Ace <a href="https://music.youtube.com/watch?v=7Oh8TkYwJ8s" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=HWiX9yP8rv8" target="_blank" rel="noopener" data-videoid="HWiX9yP8rv8">
+        <img src="" alt="Ouch!!" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Ouch!!</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=HWiX9yP8rv8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=gackB64-QKk" target="_blank" rel="noopener" data-videoid="gackB64-QKk">
+        <img src="" alt="Twilight,トワイライト - Twilight, Twilight" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Twilight,トワイライト - Twilight, Twilight</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=gackB64-QKk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=978uPCNwfmc" target="_blank" rel="noopener" data-videoid="978uPCNwfmc">
+        <img src="" alt="Roll" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Roll</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=978uPCNwfmc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=8ypeeMOIBuA" target="_blank" rel="noopener" data-videoid="8ypeeMOIBuA">
+        <img src="" alt="シスター - Sister" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">シスター - Sister</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=8ypeeMOIBuA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:14</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=stVjD9niVKk" target="_blank" rel="noopener" data-videoid="stVjD9niVKk">
+        <img src="" alt="ドリーマー - Dreamer" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ドリーマー - Dreamer</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=stVjD9niVKk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:28</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Cvhf_rlsQPE" target="_blank" rel="noopener" data-videoid="Cvhf_rlsQPE">
+        <img src="" alt="社員 on the beach - Shine On The Beach" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">社員 on the beach - Shine On The Beach</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=Cvhf_rlsQPE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:18</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=73MoTFGOH4Y" target="_blank" rel="noopener" data-videoid="73MoTFGOH4Y">
+        <img src="" alt="プッシュプレイ - Push Play" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">プッシュプレイ - Push Play</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=73MoTFGOH4Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=H_BtvBabcgY" target="_blank" rel="noopener" data-videoid="H_BtvBabcgY">
+        <img src="" alt="うたかた - Utakata" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">うたかた - Utakata</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=H_BtvBabcgY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=eF7JQhiFADA" target="_blank" rel="noopener" data-videoid="eF7JQhiFADA">
+        <img src="" alt="何度も - Nandomo" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">何度も - Nandomo</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=eF7JQhiFADA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=oQXyhjOflkA" target="_blank" rel="noopener" data-videoid="oQXyhjOflkA">
+        <img src="" alt="Let's Go To The Answer" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Let's Go To The Answer</div>
+      <div class="track-album">ThumpX <a href="https://music.youtube.com/watch?v=oQXyhjOflkA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:33</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=SjmtcYgaHVA" target="_blank" rel="noopener" data-videoid="SjmtcYgaHVA">
+        <img src="" alt="M-Navi 1 &quot;Ride on!! Blue Vehicle!&quot;" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">M-Navi 1 &quot;Ride on!! Blue Vehicle!&quot;</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=SjmtcYgaHVA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">0:36</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Xm7_O5lNGxY" target="_blank" rel="noopener" data-videoid="Xm7_O5lNGxY">
+        <img src="" alt="Blue Sky" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Blue Sky</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=Xm7_O5lNGxY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:25</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=uJMz5p2QTiI" target="_blank" rel="noopener" data-videoid="uJMz5p2QTiI">
+        <img src="" alt="Blue Snow" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Blue Snow</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=uJMz5p2QTiI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:20</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=abQh7XlRtoU" target="_blank" rel="noopener" data-videoid="abQh7XlRtoU">
+        <img src="" alt="M-Navi 2 &quot;Keep on Having Fun with the Music Cabinet&quot;" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">M-Navi 2 &quot;Keep on Having Fun with the Music Cabinet&quot;</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=abQh7XlRtoU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">0:27</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=xihM6nogqCk" target="_blank" rel="noopener" data-videoid="xihM6nogqCk">
+        <img src="" alt="休日 - Kyujitsu" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">休日 - Kyujitsu</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=xihM6nogqCk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:47</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=otkA5uHjZGk" target="_blank" rel="noopener" data-videoid="otkA5uHjZGk">
+        <img src="" alt="Don't Call Me Crazy" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Don't Call Me Crazy</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=otkA5uHjZGk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:00</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=wUZw_R_PAXM" target="_blank" rel="noopener" data-videoid="wUZw_R_PAXM">
+        <img src="" alt="ジョバイロ - Jobairo" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ジョバイロ - Jobairo</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=wUZw_R_PAXM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:23</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=jWER4bci1E0" target="_blank" rel="noopener" data-videoid="jWER4bci1E0">
+        <img src="" alt="M-Navi 3 &quot;Ready? Silvia, Geronimo, and Lily?&quot;" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">M-Navi 3 &quot;Ready? Silvia, Geronimo, and Lily?&quot;</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=jWER4bci1E0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=0DBpHMrucI8" target="_blank" rel="noopener" data-videoid="0DBpHMrucI8">
+        <img src="" alt="月明りのシルビア - Tsukiakari No Silvia" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">月明りのシルビア - Tsukiakari No Silvia</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=0DBpHMrucI8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:37</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=pUzbjbHlYvA" target="_blank" rel="noopener" data-videoid="pUzbjbHlYvA">
+        <img src="" alt="Mr. ジェロニモ - Mr. Geronimo" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Mr. ジェロニモ - Mr. Geronimo</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=pUzbjbHlYvA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:17</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=phVrfpsVe2M" target="_blank" rel="noopener" data-videoid="phVrfpsVe2M">
+        <img src="" alt="横浜リリー - Yokohama Lily" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">横浜リリー - Yokohama Lily</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=phVrfpsVe2M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=PZmnT8iQuZI" target="_blank" rel="noopener" data-videoid="PZmnT8iQuZI">
+        <img src="" alt="M-Navi 4 &quot;Let's Enjoy Till the End&quot;" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">M-Navi 4 &quot;Let's Enjoy Till the End&quot;</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=PZmnT8iQuZI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">0:58</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Ni2cpGYik24" target="_blank" rel="noopener" data-videoid="Ni2cpGYik24">
+        <img src="" alt="グラヴィティ - Gravity" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">グラヴィティ - Gravity</div>
+      <div class="track-album">m - CABI <a href="https://music.youtube.com/watch?v=Ni2cpGYik24" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:05</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=e2qHvYTlTwI" target="_blank" rel="noopener" data-videoid="e2qHvYTlTwI">
+        <img src="" alt="リンク - Link" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">リンク - Link</div>
+      <div class="track-album">PORNOGRAFFITTI <a href="https://music.youtube.com/watch?v=e2qHvYTlTwI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=5e1pWDkQIfI" target="_blank" rel="noopener" data-videoid="5e1pWDkQIfI">
+        <img src="" alt="空蝉 - Utsusemi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">空蝉 - Utsusemi</div>
+      <div class="track-album">PORNOGRAFFITTI <a href="https://music.youtube.com/watch?v=5e1pWDkQIfI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:45</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4Q1f8_9p9Lw" target="_blank" rel="noopener" data-videoid="4Q1f8_9p9Lw">
+        <img src="" alt="ウォーカー - Walker" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ウォーカー - Walker</div>
+      <div class="track-album">PORNOGRAFFITTI <a href="https://music.youtube.com/watch?v=4Q1f8_9p9Lw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=m7wNSSOz4dk" target="_blank" rel="noopener" data-videoid="m7wNSSOz4dk">
+        <img src="" alt="ベアーズ - Bears" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ベアーズ - Bears</div>
+      <div class="track-album">PORNOGRAFFITTI <a href="https://music.youtube.com/watch?v=m7wNSSOz4dk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=DXBTH97PYyk" target="_blank" rel="noopener" data-videoid="DXBTH97PYyk">
+        <img src="" alt="農夫と赤いスカーフ - Noufu To Akai Skerf" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">農夫と赤いスカーフ - Noufu To Akai Skerf</div>
+      <div class="track-album">PORNOGRAFFITTI <a href="https://music.youtube.com/watch?v=DXBTH97PYyk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:29</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=jCCB6AKEb44" target="_blank" rel="noopener" data-videoid="jCCB6AKEb44">
+        <img src="" alt="鉄槌 - Tettsui" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">鉄槌 - Tettsui</div>
+      <div class="track-album">PORNOGRAFFITTI <a href="https://music.youtube.com/watch?v=jCCB6AKEb44" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:23</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=zjn_ZMLEc-0" target="_blank" rel="noopener" data-videoid="zjn_ZMLEc-0">
+        <img src="" alt="Light and Shadow" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Light and Shadow</div>
+      <div class="track-album">PORNOGRAFFITTI <a href="https://music.youtube.com/watch?v=zjn_ZMLEc-0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:28</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=flY2lkKMpN8" target="_blank" rel="noopener" data-videoid="flY2lkKMpN8">
+        <img src="" alt="My 80's" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">My 80's</div>
+      <div class="track-album">PORNOGRAFFITTI <a href="https://music.youtube.com/watch?v=flY2lkKMpN8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:48</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Be87GZ6AE6Y" target="_blank" rel="noopener" data-videoid="Be87GZ6AE6Y">
+        <img src="" alt="ロックバンドがやってきた - Rock Band Ga Yattekita" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ロックバンドがやってきた - Rock Band Ga Yattekita</div>
+      <div class="track-album">PORNOGRAFFITTI <a href="https://music.youtube.com/watch?v=Be87GZ6AE6Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:47</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Kkwll4T4sRw" target="_blank" rel="noopener" data-videoid="Kkwll4T4sRw">
+        <img src="" alt="Love,too Death,too - Love, Too Death, Too" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Love,too Death,too - Love, Too Death, Too</div>
+      <div class="track-album">Porno Graffitti Best Joker <a href="https://music.youtube.com/watch?v=Kkwll4T4sRw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:53</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=2cvPjPZtWu0" target="_blank" rel="noopener" data-videoid="2cvPjPZtWu0">
+        <img src="" alt="痛い立ち位置 - Itai Tachi Ichi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">痛い立ち位置 - Itai Tachi Ichi</div>
+      <div class="track-album">Porno Graffitti Best Joker <a href="https://music.youtube.com/watch?v=2cvPjPZtWu0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:28</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Z6R-dmT2GCs" target="_blank" rel="noopener" data-videoid="Z6R-dmT2GCs">
+        <img src="" alt="グラヴィティ - Gravity (Joker Version)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">グラヴィティ - Gravity (Joker Version)</div>
+      <div class="track-album">Porno Graffitti Best Joker <a href="https://music.youtube.com/watch?v=Z6R-dmT2GCs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:59</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=KKYqz5QVzQk" target="_blank" rel="noopener" data-videoid="KKYqz5QVzQk">
+        <img src="" alt="m-Flood" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">m-Flood</div>
+      <div class="track-album">Porno Graffitti Best Joker <a href="https://music.youtube.com/watch?v=KKYqz5QVzQk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:42</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=0EXYzt-DJuk" target="_blank" rel="noopener" data-videoid="0EXYzt-DJuk">
+        <img src="" alt="約束の朝 - Yakusoku No Asa" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">約束の朝 - Yakusoku No Asa</div>
+      <div class="track-album">Porno Graffitti Best Joker <a href="https://music.youtube.com/watch?v=0EXYzt-DJuk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:06</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=KpEWjFf2LE8" target="_blank" rel="noopener" data-videoid="KpEWjFf2LE8">
+        <img src="" alt="∠RECEIVER - Receiver" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">∠RECEIVER - Receiver</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=KpEWjFf2LE8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=mIotUs00eaA" target="_blank" rel="noopener" data-videoid="mIotUs00eaA">
+        <img src="" alt="アニマロッサ - Animarossa" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アニマロッサ - Animarossa</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=mIotUs00eaA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=BNhidfYwH7M" target="_blank" rel="noopener" data-videoid="BNhidfYwH7M">
+        <img src="" alt="瞳の奥をのぞかせて - Hitomi No Oku Wo Nozokasete" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">瞳の奥をのぞかせて - Hitomi No Oku Wo Nozokasete</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=BNhidfYwH7M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=6RJCoTmM9Ck" target="_blank" rel="noopener" data-videoid="6RJCoTmM9Ck">
+        <img src="" alt="ネガポジ - Negaposi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ネガポジ - Negaposi</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=6RJCoTmM9Ck" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=CNiAj5s11IQ" target="_blank" rel="noopener" data-videoid="CNiAj5s11IQ">
+        <img src="" alt="クリシェ - Cliche" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">クリシェ - Cliche</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=CNiAj5s11IQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=jVl4iZezuiA" target="_blank" rel="noopener" data-videoid="jVl4iZezuiA">
+        <img src="" alt="In The Dark" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">In The Dark</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=jVl4iZezuiA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=8cfnwOGemAY" target="_blank" rel="noopener" data-videoid="8cfnwOGemAY">
+        <img src="" alt="Introduction 〜迫リ来ルMONSTER - Introduction Monster" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Introduction 〜迫リ来ルMONSTER - Introduction Monster</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=8cfnwOGemAY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">0:22</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=mlULc4KJ6vc" target="_blank" rel="noopener" data-videoid="mlULc4KJ6vc">
+        <img src="" alt="Monster" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Monster</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=mlULc4KJ6vc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:16</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=WYpa84VPSAc" target="_blank" rel="noopener" data-videoid="WYpa84VPSAc">
+        <img src="" alt="この胸を、愛を射よ - Kono Mune Wo, Ai Wo Iyo" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">この胸を、愛を射よ - Kono Mune Wo, Ai Wo Iyo</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=WYpa84VPSAc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:02</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=cM9clufqFVU" target="_blank" rel="noopener" data-videoid="cM9clufqFVU">
+        <img src="" alt="曖昧なひとたち - Aimainahitotachi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">曖昧なひとたち - Aimainahitotachi</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=cM9clufqFVU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=nt2DEnqYe0k" target="_blank" rel="noopener" data-videoid="nt2DEnqYe0k">
+        <img src="" alt="光の矢 - The Arrow of Light" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">光の矢 - The Arrow of Light</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=nt2DEnqYe0k" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:40</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=JtaiBtY3yHs" target="_blank" rel="noopener" data-videoid="JtaiBtY3yHs">
+        <img src="" alt="今宵、月が見えずとも - Koyoi Tsuki Ga Miezu Tomo" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">今宵、月が見えずとも - Koyoi Tsuki Ga Miezu Tomo</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=JtaiBtY3yHs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=w3r9ahj0XBQ" target="_blank" rel="noopener" data-videoid="w3r9ahj0XBQ">
+        <img src="" alt="ロスト - Lost" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ロスト - Lost</div>
+      <div class="track-album">Trigger <a href="https://music.youtube.com/watch?v=w3r9ahj0XBQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:32</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=BLq5O1Vnwjc" target="_blank" rel="noopener" data-videoid="BLq5O1Vnwjc">
+        <img src="" alt="2012Spark〈PANORAMA ver.〉 - 2012 Spark (Panorama Version)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">2012Spark〈PANORAMA ver.〉 - 2012 Spark (Panorama Version)</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=BLq5O1Vnwjc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:31</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=s1pw5cDFC7w" target="_blank" rel="noopener" data-videoid="s1pw5cDFC7w">
+        <img src="" alt="メジャー - Measure" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">メジャー - Measure</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=s1pw5cDFC7w" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=fIk8UcfnMc8" target="_blank" rel="noopener" data-videoid="fIk8UcfnMc8">
+        <img src="" alt="Flag" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Flag</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=fIk8UcfnMc8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:43</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ZoW0zXCUG1w" target="_blank" rel="noopener" data-videoid="ZoW0zXCUG1w">
+        <img src="" alt="Exit" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Exit</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=ZoW0zXCUG1w" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:23</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Lu519kaLtSE" target="_blank" rel="noopener" data-videoid="Lu519kaLtSE">
+        <img src="" alt="電光石火 - Denkousekka" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">電光石火 - Denkousekka</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=Lu519kaLtSE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:38</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ZIRWGRZUBRo" target="_blank" rel="noopener" data-videoid="ZIRWGRZUBRo">
+        <img src="" alt="星球 - Hoshikyu" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">星球 - Hoshikyu</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=ZIRWGRZUBRo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:22</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=BbagJIlMu14" target="_blank" rel="noopener" data-videoid="BbagJIlMu14">
+        <img src="" alt="素敵すぎてしまった - Sutekisugiteshimatta" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">素敵すぎてしまった - Sutekisugiteshimatta</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=BbagJIlMu14" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:10</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=A1tDUX1ReIY" target="_blank" rel="noopener" data-videoid="A1tDUX1ReIY">
+        <img src="" alt="ワンモアタイム - One More Time" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ワンモアタイム - One More Time</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=A1tDUX1ReIY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=0A5eLaaDTGU" target="_blank" rel="noopener" data-videoid="0A5eLaaDTGU">
+        <img src="" alt="カシオペヤの後悔 - Cassiopeianokoukai" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">カシオペヤの後悔 - Cassiopeianokoukai</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=0A5eLaaDTGU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=A2HpQYCwoWI" target="_blank" rel="noopener" data-videoid="A2HpQYCwoWI">
+        <img src="" alt="君は100％ - Kimi Wa 100%" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">君は100％ - Kimi Wa 100%</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=A2HpQYCwoWI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:07</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=fwk4NS2eb2I" target="_blank" rel="noopener" data-videoid="fwk4NS2eb2I">
+        <img src="" alt="Truly" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Truly</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=fwk4NS2eb2I" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:52</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=CgUa8UqKDZ8" target="_blank" rel="noopener" data-videoid="CgUa8UqKDZ8">
+        <img src="" alt="ゆきのいろ - Yuki No Iro" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ゆきのいろ - Yuki No Iro</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=CgUa8UqKDZ8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=zQ_HnEJljHc" target="_blank" rel="noopener" data-videoid="zQ_HnEJljHc">
+        <img src="" alt="はなむけ - Hanamuke" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">はなむけ - Hanamuke</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=zQ_HnEJljHc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=5fLVaLa2sJE" target="_blank" rel="noopener" data-videoid="5fLVaLa2sJE">
+        <img src="" alt="メリーゴーラウンド - Merry Go Round" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">メリーゴーラウンド - Merry Go Round</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=5fLVaLa2sJE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:22</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=ZZvqXZwOJeE" target="_blank" rel="noopener" data-videoid="ZZvqXZwOJeE">
+        <img src="" alt="光のストーリー - Hikarino Story" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">光のストーリー - Hikarino Story</div>
+      <div class="track-album">Panorama Porno <a href="https://music.youtube.com/watch?v=ZZvqXZwOJeE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:30</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Q-gDV1xrX_g" target="_blank" rel="noopener" data-videoid="Q-gDV1xrX_g">
+        <img src="" alt="2012Spark - 2012 Spark" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">2012Spark - 2012 Spark</div>
+      <div class="track-album">Pornograffitti 15th Anniversary All Time Singles <a href="https://music.youtube.com/watch?v=Q-gDV1xrX_g" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:08</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=tac_tz-lAto" target="_blank" rel="noopener" data-videoid="tac_tz-lAto">
+        <img src="" alt="カゲボウシ - Kageboushi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">カゲボウシ - Kageboushi</div>
+      <div class="track-album">Pornograffitti 15th Anniversary All Time Singles <a href="https://music.youtube.com/watch?v=tac_tz-lAto" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:53</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=PAsGRpfJOQE" target="_blank" rel="noopener" data-videoid="PAsGRpfJOQE">
+        <img src="" alt="瞬く星の下で - Matataku Hoshi No Shitade" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">瞬く星の下で - Matataku Hoshi No Shitade</div>
+      <div class="track-album">Pornograffitti 15th Anniversary All Time Singles <a href="https://music.youtube.com/watch?v=PAsGRpfJOQE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:50</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=3mhC7UT3JDY" target="_blank" rel="noopener" data-videoid="3mhC7UT3JDY">
+        <img src="" alt="青春花道 - Seisyunhanamichi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">青春花道 - Seisyunhanamichi</div>
+      <div class="track-album">Pornograffitti 15th Anniversary All Time Singles <a href="https://music.youtube.com/watch?v=3mhC7UT3JDY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:05</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=JvHiuyTzyfw" target="_blank" rel="noopener" data-videoid="JvHiuyTzyfw">
+        <img src="" alt="東京デスティニー - Tokyo Destiny" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">東京デスティニー - Tokyo Destiny</div>
+      <div class="track-album">Pornograffitti 15th Anniversary All Time Singles <a href="https://music.youtube.com/watch?v=JvHiuyTzyfw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=sdRnGQROFHE" target="_blank" rel="noopener" data-videoid="sdRnGQROFHE">
+        <img src="" alt="ひとひら - Hitohira" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ひとひら - Hitohira</div>
+      <div class="track-album">Pornograffitti 15th Anniversary All Time Singles <a href="https://music.youtube.com/watch?v=sdRnGQROFHE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:44</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=mlumiaql7DU" target="_blank" rel="noopener" data-videoid="mlumiaql7DU">
+        <img src="" alt="Angry Bird" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Angry Bird</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=mlumiaql7DU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=A5MwbNDEoxw" target="_blank" rel="noopener" data-videoid="A5MwbNDEoxw">
+        <img src="" alt="オー！リバル - Oh! Rival" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">オー！リバル - Oh! Rival</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=A5MwbNDEoxw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:56</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=T9IUhUibge8" target="_blank" rel="noopener" data-videoid="T9IUhUibge8">
+        <img src="" alt="Ohhh!!! Hanabi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Ohhh!!! Hanabi</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=T9IUhUibge8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=cxyYkMJpXlc" target="_blank" rel="noopener" data-videoid="cxyYkMJpXlc">
+        <img src="" alt="Wataridori" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Wataridori</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=cxyYkMJpXlc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:38</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=WvdiN47IhfQ" target="_blank" rel="noopener" data-videoid="WvdiN47IhfQ">
+        <img src="" alt="Hey Mama" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Hey Mama</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=WvdiN47IhfQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">1:19</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=xHqfw1YtOOQ" target="_blank" rel="noopener" data-videoid="xHqfw1YtOOQ">
+        <img src="" alt="俺たちのセレブレーション - Our Celebration" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">俺たちのセレブレーション - Our Celebration</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=xHqfw1YtOOQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:19</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=eaVVx_0GYTA" target="_blank" rel="noopener" data-videoid="eaVVx_0GYTA">
+        <img src="" alt="Stand Alone" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Stand Alone</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=eaVVx_0GYTA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:59</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=hdis1_4YwMQ" target="_blank" rel="noopener" data-videoid="hdis1_4YwMQ">
+        <img src="" alt="ワン・ウーマン・ショー 〜甘い幻〜 - One Woman Show - Amai Maboroshi" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ワン・ウーマン・ショー 〜甘い幻〜 - One Woman Show - Amai Maboroshi</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=hdis1_4YwMQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=U8WDkOLhw7Q" target="_blank" rel="noopener" data-videoid="U8WDkOLhw7Q">
+        <img src="" alt="ソーシャル ESCAPE - Social Escape" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ソーシャル ESCAPE - Social Escape</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=U8WDkOLhw7Q" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:46</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=3uPMPuLDRLE" target="_blank" rel="noopener" data-videoid="3uPMPuLDRLE">
+        <img src="" alt="バベルの風 - Babel No Kaze" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">バベルの風 - Babel No Kaze</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=3uPMPuLDRLE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:34</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=69O3MPW7QmQ" target="_blank" rel="noopener" data-videoid="69O3MPW7QmQ">
+        <img src="" alt="Again" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Again</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=69O3MPW7QmQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:56</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=TqJ-p6sBxeA" target="_blank" rel="noopener" data-videoid="TqJ-p6sBxeA">
+        <img src="" alt="Good Luck to You" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Good Luck to You</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=TqJ-p6sBxeA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:13</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=swhL5mwqFxE" target="_blank" rel="noopener" data-videoid="swhL5mwqFxE">
+        <img src="" alt="Rasen" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Rasen</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=swhL5mwqFxE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=MX9UjzErJyI" target="_blank" rel="noopener" data-videoid="MX9UjzErJyI">
+        <img src="" alt="ミステーロ - Mistero" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ミステーロ - Mistero</div>
+      <div class="track-album">Rhinoceros <a href="https://music.youtube.com/watch?v=MX9UjzErJyI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:24</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Y5LZU_9CwnM" target="_blank" rel="noopener" data-videoid="Y5LZU_9CwnM">
+        <img src="" alt="Working Men Blues" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Working Men Blues</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=Y5LZU_9CwnM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:46</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=8v3gkpvzmRg" target="_blank" rel="noopener" data-videoid="8v3gkpvzmRg">
+        <img src="" alt="君の愛読書がケルアックだった件 - Kiminoaidokusyoga Kerouac Dattaken" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">君の愛読書がケルアックだった件 - Kiminoaidokusyoga Kerouac Dattaken</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=8v3gkpvzmRg" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4Kq21sCRzTo" target="_blank" rel="noopener" data-videoid="4Kq21sCRzTo">
+        <img src="" alt="I Believe" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">I Believe</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=4Kq21sCRzTo" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:41</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=SgfgQeFq6Hk" target="_blank" rel="noopener" data-videoid="SgfgQeFq6Hk">
+        <img src="" alt="Liar" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Liar</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=SgfgQeFq6Hk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:09</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=O1O56zS1XSw" target="_blank" rel="noopener" data-videoid="O1O56zS1XSw">
+        <img src="" alt="Fade Away" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Fade Away</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=O1O56zS1XSw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=N-qCC4nA8-0" target="_blank" rel="noopener" data-videoid="N-qCC4nA8-0">
+        <img src="" alt="クリスマスのHide&amp;Seek - Christmas No Hide &amp; Seek" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">クリスマスのHide&amp;Seek - Christmas No Hide &amp; Seek</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=N-qCC4nA8-0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:16</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Aq7KeFpkA7M" target="_blank" rel="noopener" data-videoid="Aq7KeFpkA7M">
+        <img src="" alt="Microwave" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Microwave</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=Aq7KeFpkA7M" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:46</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=TQCcKgyTIuA" target="_blank" rel="noopener" data-videoid="TQCcKgyTIuA">
+        <img src="" alt="夜間飛行 - Yakanhikou" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">夜間飛行 - Yakanhikou</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=TQCcKgyTIuA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:44</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=XTikDnCp4CY" target="_blank" rel="noopener" data-videoid="XTikDnCp4CY">
+        <img src="" alt="真っ白な灰になるまで、燃やし尽くせ - Masshiro Na Hai Ni Naru Made Moyashi Tsukuse" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">真っ白な灰になるまで、燃やし尽くせ - Masshiro Na Hai Ni Naru Made Moyashi Tsukuse</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=XTikDnCp4CY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:58</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=epS7VONlAAs" target="_blank" rel="noopener" data-videoid="epS7VONlAAs">
+        <img src="" alt="170828-29" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">170828-29</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=epS7VONlAAs" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:42</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=x_vWpqZL0Z0" target="_blank" rel="noopener" data-videoid="x_vWpqZL0Z0">
+        <img src="" alt="Montage" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Montage</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=x_vWpqZL0Z0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:13</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=PpnW3diQMmk" target="_blank" rel="noopener" data-videoid="PpnW3diQMmk">
+        <img src="" alt="スパイス - Spice" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">スパイス - Spice</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=PpnW3diQMmk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:17</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=TyhDg7E_m6g" target="_blank" rel="noopener" data-videoid="TyhDg7E_m6g">
+        <img src="" alt="キング&amp;クイーン - King &amp; Queen" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">キング&amp;クイーン - King &amp; Queen</div>
+      <div class="track-album">Butterfly Effect <a href="https://music.youtube.com/watch?v=TyhDg7E_m6g" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:42</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=e8GeHpBhENA" target="_blank" rel="noopener" data-videoid="e8GeHpBhENA">
+        <img src="" alt="プッシュプレイ (LIVE 2019/09/07) - Push Play (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">プッシュプレイ (LIVE 2019/09/07) - Push Play (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=e8GeHpBhENA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:22</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=tzvCr91I6_I" target="_blank" rel="noopener" data-videoid="tzvCr91I6_I">
+        <img src="" alt="メリッサ (LIVE 2019/09/07) - Melissa (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">メリッサ (LIVE 2019/09/07) - Melissa (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=tzvCr91I6_I" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:16</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=E1Hbv1Yl71k" target="_blank" rel="noopener" data-videoid="E1Hbv1Yl71k">
+        <img src="" alt="THE DAY (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">THE DAY (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=E1Hbv1Yl71k" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:58</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=QxInhkSSjkI" target="_blank" rel="noopener" data-videoid="QxInhkSSjkI">
+        <img src="" alt="メドレー (LIVE 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">メドレー (LIVE 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=QxInhkSSjkI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">10:27</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Nwdyyi2yPH4" target="_blank" rel="noopener" data-videoid="Nwdyyi2yPH4">
+        <img src="" alt="アポロ (LIVE 2019/09/07) - Apollo (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アポロ (LIVE 2019/09/07) - Apollo (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=Nwdyyi2yPH4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:28</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=O4clC9_293k" target="_blank" rel="noopener" data-videoid="O4clC9_293k">
+        <img src="" alt="グラヴィティ (LIVE 2019/09/07) - Gravity (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">グラヴィティ (LIVE 2019/09/07) - Gravity (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=O4clC9_293k" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:00</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=38bHvlHDXTM" target="_blank" rel="noopener" data-videoid="38bHvlHDXTM">
+        <img src="" alt="Twilight,トワイライト (LIVE 2019/09/07) - Twilight,Twilight (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Twilight,トワイライト (LIVE 2019/09/07) - Twilight,Twilight (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=38bHvlHDXTM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">7:25</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=EMeIKNR7vP8" target="_blank" rel="noopener" data-videoid="EMeIKNR7vP8">
+        <img src="" alt="Theme of &quot;74ers&quot; (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Theme of &quot;74ers&quot; (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=EMeIKNR7vP8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=yXCeKZMrLcc" target="_blank" rel="noopener" data-videoid="yXCeKZMrLcc">
+        <img src="" alt="n.t. (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">n.t. (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=yXCeKZMrLcc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:04</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=HvbdMKu-5D4" target="_blank" rel="noopener" data-videoid="HvbdMKu-5D4">
+        <img src="" alt="Hey Mama (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Hey Mama (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=HvbdMKu-5D4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:13</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=zJTG0Z3vV2E" target="_blank" rel="noopener" data-videoid="zJTG0Z3vV2E">
+        <img src="" alt="渦 (LIVE 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">渦 (LIVE 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=zJTG0Z3vV2E" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:28</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=KyQru7AMY7Y" target="_blank" rel="noopener" data-videoid="KyQru7AMY7Y">
+        <img src="" alt="俺たちのセレブレーション (LIVE 2019/09/07) - Our Celebration (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">俺たちのセレブレーション (LIVE 2019/09/07) - Our Celebration (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=KyQru7AMY7Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:36</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=SL0IxyedE-g" target="_blank" rel="noopener" data-videoid="SL0IxyedE-g">
+        <img src="" alt="ジレンマ (LIVE 2019/09/07) - Dilemma (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ジレンマ (LIVE 2019/09/07) - Dilemma (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=SL0IxyedE-g" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:27</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=60oPj9UOubg" target="_blank" rel="noopener" data-videoid="60oPj9UOubg">
+        <img src="" alt="愛が呼ぶほうへ (LIVE 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">愛が呼ぶほうへ (LIVE 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=60oPj9UOubg" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:37</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=OaELnwcZLcQ" target="_blank" rel="noopener" data-videoid="OaELnwcZLcQ">
+        <img src="" alt="ラック (LIVE 2019/09/07) - Lack (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ラック (LIVE 2019/09/07) - Lack (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=OaELnwcZLcQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:12</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=3U-imBNMBVQ" target="_blank" rel="noopener" data-videoid="3U-imBNMBVQ">
+        <img src="" alt="キング&amp;クイーン (LIVE 2019/09/07) - King &amp; Queen (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">キング&amp;クイーン (LIVE 2019/09/07) - King &amp; Queen (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=3U-imBNMBVQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:00</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=oS63tNREf8w" target="_blank" rel="noopener" data-videoid="oS63tNREf8w">
+        <img src="" alt="Mugen (LIVE 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Mugen (LIVE 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=oS63tNREf8w" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=tElhfD0iVpM" target="_blank" rel="noopener" data-videoid="tElhfD0iVpM">
+        <img src="" alt="ネオメロドラマティック (LIVE 2019/09/07) - Neomelodramatic (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ネオメロドラマティック (LIVE 2019/09/07) - Neomelodramatic (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=tElhfD0iVpM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:14</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Acf30Dj04rg" target="_blank" rel="noopener" data-videoid="Acf30Dj04rg">
+        <img src="" alt="ハネウマライダー (LIVE 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ハネウマライダー (LIVE 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=Acf30Dj04rg" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:47</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=D6rB4xqcf6o" target="_blank" rel="noopener" data-videoid="D6rB4xqcf6o">
+        <img src="" alt="アゲハ蝶 (LIVE 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アゲハ蝶 (LIVE 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=D6rB4xqcf6o" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:20</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=NdGe311CFPM" target="_blank" rel="noopener" data-videoid="NdGe311CFPM">
+        <img src="" alt="VS (LIVE 2019/09/07) - VS / Push Play (Live 2019/09/07)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">VS (LIVE 2019/09/07) - VS / Push Play (Live 2019/09/07)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day1 (Live) <a href="https://music.youtube.com/watch?v=NdGe311CFPM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:07</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=_LkI1lEzc4w" target="_blank" rel="noopener" data-videoid="_LkI1lEzc4w">
+        <img src="" alt="プッシュプレイ (LIVE 2019/09/08) - Push Play (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">プッシュプレイ (LIVE 2019/09/08) - Push Play (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=_LkI1lEzc4w" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:23</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=uiIySKM23uQ" target="_blank" rel="noopener" data-videoid="uiIySKM23uQ">
+        <img src="" alt="Mugen (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Mugen (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=uiIySKM23uQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:53</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4D8e59fEdus" target="_blank" rel="noopener" data-videoid="4D8e59fEdus">
+        <img src="" alt="THE DAY (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">THE DAY (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=4D8e59fEdus" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:53</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Y0Ie8kkFA3c" target="_blank" rel="noopener" data-videoid="Y0Ie8kkFA3c">
+        <img src="" alt="メドレー (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">メドレー (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=Y0Ie8kkFA3c" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">10:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=D8atSPilhI4" target="_blank" rel="noopener" data-videoid="D8atSPilhI4">
+        <img src="" alt="アポロ (LIVE 2019/09/08) - Apollo (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アポロ (LIVE 2019/09/08) - Apollo (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=D8atSPilhI4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:27</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=auzMrEgmAAU" target="_blank" rel="noopener" data-videoid="auzMrEgmAAU">
+        <img src="" alt="n.t. (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">n.t. (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=auzMrEgmAAU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=AZL5NWyApBY" target="_blank" rel="noopener" data-videoid="AZL5NWyApBY">
+        <img src="" alt="Twilight,トワイライト (LIVE 2019/09/08) - Twilight,Twilight (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Twilight,トワイライト (LIVE 2019/09/08) - Twilight,Twilight (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=AZL5NWyApBY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">7:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=BYszixhLgQ8" target="_blank" rel="noopener" data-videoid="BYszixhLgQ8">
+        <img src="" alt="Theme of &quot;74ers&quot; (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Theme of &quot;74ers&quot; (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=BYszixhLgQ8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:29</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=EUa2CRnz7jI" target="_blank" rel="noopener" data-videoid="EUa2CRnz7jI">
+        <img src="" alt="瞳の奥をのぞかせて (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">瞳の奥をのぞかせて (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=EUa2CRnz7jI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=k3fEEsTY5eM" target="_blank" rel="noopener" data-videoid="k3fEEsTY5eM">
+        <img src="" alt="ウェンディの薄い文字 (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ウェンディの薄い文字 (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=k3fEEsTY5eM" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:18</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Qea3Hf78gPI" target="_blank" rel="noopener" data-videoid="Qea3Hf78gPI">
+        <img src="" alt="リンク (LIVE 2019/09/08) - Link (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">リンク (LIVE 2019/09/08) - Link (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=Qea3Hf78gPI" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:01</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=CiJ1KXi3bfA" target="_blank" rel="noopener" data-videoid="CiJ1KXi3bfA">
+        <img src="" alt="サウダージ (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">サウダージ (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=CiJ1KXi3bfA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:52</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=dgnN47VjKVQ" target="_blank" rel="noopener" data-videoid="dgnN47VjKVQ">
+        <img src="" alt="ブレス (LIVE 2019/09/08) - Breath (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ブレス (LIVE 2019/09/08) - Breath (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=dgnN47VjKVQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:28</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=h6FQDakZysk" target="_blank" rel="noopener" data-videoid="h6FQDakZysk">
+        <img src="" alt="愛が呼ぶほうへ (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">愛が呼ぶほうへ (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=h6FQDakZysk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Pff6hUJVEtk" target="_blank" rel="noopener" data-videoid="Pff6hUJVEtk">
+        <img src="" alt="Zombies are standing out (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Zombies are standing out (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=Pff6hUJVEtk" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:42</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=jURtLQ_OzNc" target="_blank" rel="noopener" data-videoid="jURtLQ_OzNc">
+        <img src="" alt="サボテン (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">サボテン (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=jURtLQ_OzNc" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:52</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=kGWxwYzmr7Q" target="_blank" rel="noopener" data-videoid="kGWxwYzmr7Q">
+        <img src="" alt="ヒトリノ夜 (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ヒトリノ夜 (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=kGWxwYzmr7Q" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:33</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=fj6zC9_lg04" target="_blank" rel="noopener" data-videoid="fj6zC9_lg04">
+        <img src="" alt="瞬く星の下で (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">瞬く星の下で (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=fj6zC9_lg04" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=pyZfS4BW5_c" target="_blank" rel="noopener" data-videoid="pyZfS4BW5_c">
+        <img src="" alt="ハネウマライダー (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ハネウマライダー (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=pyZfS4BW5_c" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:49</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=cqv7F8Ahd9w" target="_blank" rel="noopener" data-videoid="cqv7F8Ahd9w">
+        <img src="" alt="アゲハ蝶 (LIVE 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アゲハ蝶 (LIVE 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=cqv7F8Ahd9w" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">6:25</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=p2R6OYa0ROE" target="_blank" rel="noopener" data-videoid="p2R6OYa0ROE">
+        <img src="" alt="VS (LIVE 2019/09/08) - VS / Push Play (Live 2019/09/08)" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">VS (LIVE 2019/09/08) - VS / Push Play (Live 2019/09/08)</div>
+      <div class="track-album">&quot;NIPPON Romance Porno '19-kami vs kami-&quot; Day2 (Live) <a href="https://music.youtube.com/watch?v=p2R6OYa0ROE" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:58</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=-opLUmDZVhA" target="_blank" rel="noopener" data-videoid="-opLUmDZVhA">
+        <img src="" alt="暁 - AKATSUKI" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">暁 - AKATSUKI</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=-opLUmDZVhA" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:11</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=XazhENTGQOQ" target="_blank" rel="noopener" data-videoid="XazhENTGQOQ">
+        <img src="" alt="カメレオン・レンズ - Chameleon Lens" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">カメレオン・レンズ - Chameleon Lens</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=XazhENTGQOQ" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:28</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=AvyCTkM2F9o" target="_blank" rel="noopener" data-videoid="AvyCTkM2F9o">
+        <img src="" alt="テーマソング - theme song" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">テーマソング - theme song</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=AvyCTkM2F9o" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:54</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=QuWtVz91qG4" target="_blank" rel="noopener" data-videoid="QuWtVz91qG4">
+        <img src="" alt="悪霊少女 - AkuryoShoujo" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">悪霊少女 - AkuryoShoujo</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=QuWtVz91qG4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=Y2OIyOb2JFU" target="_blank" rel="noopener" data-videoid="Y2OIyOb2JFU">
+        <img src="" alt="Zombies are standing out" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">Zombies are standing out</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=Y2OIyOb2JFU" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:23</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4L7mRLzBoR8" target="_blank" rel="noopener" data-videoid="4L7mRLzBoR8">
+        <img src="" alt="ナンバー - Number" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ナンバー - Number</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=4L7mRLzBoR8" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:39</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=9UAYBzYmuac" target="_blank" rel="noopener" data-videoid="9UAYBzYmuac">
+        <img src="" alt="バトロワ・ゲームズ - Battle royale games" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">バトロワ・ゲームズ - Battle royale games</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=9UAYBzYmuac" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">2:49</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=cDefM3qw49U" target="_blank" rel="noopener" data-videoid="cDefM3qw49U">
+        <img src="" alt="メビウス - Mobius" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">メビウス - Mobius</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=cDefM3qw49U" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:35</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=w_c8nIqx65Y" target="_blank" rel="noopener" data-videoid="w_c8nIqx65Y">
+        <img src="" alt="You are my Queen" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">You are my Queen</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=w_c8nIqx65Y" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=qkyasOQT1r4" target="_blank" rel="noopener" data-videoid="qkyasOQT1r4">
+        <img src="" alt="フラワー - Flower" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">フラワー - Flower</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=qkyasOQT1r4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:21</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=rWkTM_wcGck" target="_blank" rel="noopener" data-videoid="rWkTM_wcGck">
+        <img src="" alt="ブレス - Breath" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ブレス - Breath</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=rWkTM_wcGck" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:10</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=KBcxsxQzKTY" target="_blank" rel="noopener" data-videoid="KBcxsxQzKTY">
+        <img src="" alt="クラウド - Cloud" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">クラウド - Cloud</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=KBcxsxQzKTY" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:03</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=4zpdYTG3aJ0" target="_blank" rel="noopener" data-videoid="4zpdYTG3aJ0">
+        <img src="" alt="ジルダ - Gilda" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">ジルダ - Gilda</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=4zpdYTG3aJ0" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:46</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=6rPhHQy9Oso" target="_blank" rel="noopener" data-videoid="6rPhHQy9Oso">
+        <img src="" alt="証言 - Testimony" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">証言 - Testimony</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=6rPhHQy9Oso" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">5:16</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=NpvQy9O_ndw" target="_blank" rel="noopener" data-videoid="NpvQy9O_ndw">
+        <img src="" alt="VS" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">VS</div>
+      <div class="track-album">AKATSUKI <a href="https://music.youtube.com/watch?v=NpvQy9O_ndw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:13</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=FVHX2hjO8ts" target="_blank" rel="noopener" data-videoid="FVHX2hjO8ts">
+        <img src="" alt="解放区" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">解放区</div>
+      <div class="track-album">解放区 <a href="https://music.youtube.com/watch?v=FVHX2hjO8ts" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:57</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=EbHf5x0ejF4" target="_blank" rel="noopener" data-videoid="EbHf5x0ejF4">
+        <img src="" alt="アビが鳴く" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アビが鳴く</div>
+      <div class="track-album">解放区 <a href="https://music.youtube.com/watch?v=EbHf5x0ejF4" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:48</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=6dQhCfxHvtw" target="_blank" rel="noopener" data-videoid="6dQhCfxHvtw">
+        <img src="" alt="OLD VILLAGER" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">OLD VILLAGER</div>
+      <div class="track-album">解放区 <a href="https://music.youtube.com/watch?v=6dQhCfxHvtw" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">3:25</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=FkhVkj3zg0E" target="_blank" rel="noopener" data-videoid="FkhVkj3zg0E">
+        <img src="" alt="THE DAY - From THE FIRST TAKE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">THE DAY - From THE FIRST TAKE</div>
+      <div class="track-album">解放区 <a href="https://music.youtube.com/watch?v=FkhVkj3zg0E" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:07</div>
+  </li>
+  <li>
+    <a class="artwork" href="https://music.youtube.com/watch?v=fOm8dOXsj7Q" target="_blank" rel="noopener" data-videoid="fOm8dOXsj7Q">
+        <img src="" alt="アゲハ蝶 - From THE FIRST TAKE" loading="lazy">
+        <span class="placeholder">♪</span>
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </a>
+    <div class="track-info">
+      <div class="track-title">アゲハ蝶 - From THE FIRST TAKE</div>
+      <div class="track-album">解放区 <a href="https://music.youtube.com/watch?v=fOm8dOXsj7Q" target="_blank" rel="noopener">YouTube Music で再生</a></div>
+    </div>
+    <div class="track-duration">4:32</div>
+  </li>
+  </ul>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var artworks = document.querySelectorAll('.artwork[data-videoid]');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var vid = el.getAttribute('data-videoid');
+      if (!vid) return;
+      var img = el.querySelector('img');
+      var ph  = el.querySelector('.placeholder');
+      if (!img) return;
+      img.onload = function() {
+        img.classList.add('loaded');
+        if (ph) ph.style.display = 'none';
+      };
+      img.onerror = function() { /* プレースホルダのまま */ };
+      img.src = 'https://img.youtube.com/vi/' + vid + '/mqdefault.jpg';
+      observer.unobserve(el);
+    });
+  }, { rootMargin: '200px' });
+  artworks.forEach(function(el) { observer.observe(el); });
+});
+</script>
+
+
+<footer class="site-footer">
+  ☕ brewed with love · 2026<br>
+  最終更新: 2026-03-26 22:08
+</footer>
+</body>
+</html>
